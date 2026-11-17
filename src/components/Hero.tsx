@@ -352,18 +352,16 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 2.3, ease: "easeOut" }}
           className="relative z-10 max-w-6xl w-full flex flex-col items-center text-center will-change-transform"
         >
-          {/* Category Eyebrow Label */}
-          <div className="text-xs sm:text-sm font-medium text-zinc-400 mb-3 sm:mb-6 tracking-normal">
-            Turnkey Robotics &amp; AI Labs for Schools
-          </div>
+          {/* Subtle radial dark vignette behind text container for maximum readability over particles */}
+          <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] max-w-full h-[360px] bg-black/75 blur-[70px] rounded-full -z-10" />
 
-          {/* Main H1 Heading — Tight B2B Headline */}
-          <h1 className="select-none text-white font-bold font-sans tracking-tight leading-[1.15] sm:leading-tight text-[28px] xs:text-3xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-[64px] mb-4 sm:mb-6 break-words drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+          {/* Main H1 Heading — Focal Anchor without eyebrow clutter */}
+          <h1 className="select-none text-white font-bold font-sans tracking-tight leading-[1.15] sm:leading-tight text-[28px] xs:text-3xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-[64px] mb-4 sm:mb-6 break-words">
             Turnkey <span className="text-lime-400">AI &amp; Robotics Labs</span> for K-12 Schools.
           </h1>
 
           {/* Subtitle Paragraph Centered (1 Line) */}
-          <p className="font-sans leading-relaxed tracking-normal text-white/80 text-sm sm:text-base md:text-lg lg:text-xl mb-8 sm:mb-9 max-w-2xl mx-auto drop-shadow-md px-2">
+          <p className="font-sans leading-relaxed tracking-normal text-zinc-300 text-sm sm:text-base md:text-lg lg:text-xl mb-8 sm:mb-9 max-w-2xl mx-auto px-2">
             Hardware, curriculum, and trained instructors—delivered directly to your campus.
           </p>
 

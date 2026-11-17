@@ -73,11 +73,8 @@ export default function MethodologyView() {
     <div className="w-full flex flex-col gap-16">
       {/* 1. Three-Stage Implementation Roadmap */}
       <div className="flex flex-col gap-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/[0.08]">
           <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-lime-400 mb-2 block">
-              3-Stage Framework
-            </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-white">
               Progressive Engineering Roadmap
             </h2>
@@ -87,58 +84,64 @@ export default function MethodologyView() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {IMPLEMENTATION_STAGES.map((stage, idx) => {
-            const Icon = STAGE_ICONS[idx] || Sparkles;
+        {/* Roadmap Cards with Progression Connector Lines */}
+        <div className="relative">
+          {/* Desktop Horizontal Progression Connector Line */}
+          <div className="hidden md:block absolute top-12 left-[16%] right-[16%] h-px bg-gradient-to-r from-lime-400/40 via-white/15 to-lime-400/40 pointer-events-none z-0" />
 
-            return (
-              <div
-                key={stage.step}
-                className="group relative rounded-2xl border border-white/10 bg-zinc-950/70 p-6 sm:p-7 hover:border-lime-400/40 hover:bg-zinc-900/60 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-2xl font-bold text-lime-400">
-                      {stage.step}
-                    </span>
-                    <span className="font-mono text-[10px] text-zinc-300 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full">
-                      {stage.grades}
-                    </span>
+          {/* Mobile Vertical Progression Connector Line */}
+          <div className="md:hidden absolute top-8 bottom-8 left-[38px] w-px bg-gradient-to-b from-lime-400/40 via-white/15 to-lime-400/40 pointer-events-none z-0" />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+            {IMPLEMENTATION_STAGES.map((stage, idx) => {
+              const Icon = STAGE_ICONS[idx] || Sparkles;
+
+              return (
+                <div
+                  key={stage.step}
+                  className="group relative rounded-2xl bg-zinc-950/80 border border-white/[0.08] transition-colors duration-300 hover:border-lime-400/40 p-6 sm:p-7 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="font-mono text-2xl font-bold text-lime-400">
+                        {stage.step}
+                      </span>
+                      <span className="font-mono text-[10px] text-zinc-300 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full">
+                        {stage.grades}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2 mb-2">
+                      <Icon className="size-4 text-lime-400 shrink-0" />
+                      <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-lime-300 transition-colors">
+                        {stage.title}
+                      </h3>
+                    </div>
+
+                    <div className="text-xs font-mono text-zinc-400 mb-3">
+                      {stage.subtitle}
+                    </div>
+
+                    <p className="text-xs text-zinc-400 leading-relaxed mb-4">
+                      {stage.description}
+                    </p>
                   </div>
 
-                  <div className="flex items-center gap-2 mb-2">
-                    <Icon className="size-4 text-lime-400 shrink-0" />
-                    <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-lime-300 transition-colors">
-                      {stage.title}
-                    </h3>
+                  <div className="pt-3 border-t border-white/[0.08] text-[11px] font-mono text-lime-400 flex items-center justify-between">
+                    <span>Stage {stage.step} Deliverable</span>
+                    <span className="text-zinc-500">Working Build</span>
                   </div>
-
-                  <div className="text-xs font-mono text-zinc-400 mb-3">
-                    {stage.subtitle}
-                  </div>
-
-                  <p className="text-xs text-zinc-400 leading-relaxed mb-4">
-                    {stage.description}
-                  </p>
                 </div>
-
-                <div className="pt-3 border-t border-white/10 text-[11px] font-mono text-lime-400 flex items-center justify-between">
-                  <span>Stage {stage.step} Deliverable</span>
-                  <span className="text-zinc-500">Working Build</span>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
 
       {/* 2. Four-Card Zero School Burden Grid */}
       <div className="flex flex-col gap-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/[0.08]">
           <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-lime-400 mb-2 block">
-              Operational Peace of Mind
-            </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-white">
               Zero School Burden Architecture
             </h2>
@@ -155,7 +158,7 @@ export default function MethodologyView() {
             return (
               <div
                 key={idx}
-                className="rounded-2xl border border-white/10 bg-zinc-950/70 p-6 flex flex-col justify-between hover:border-lime-400/30 transition-all"
+                className="rounded-2xl bg-zinc-950/80 border border-white/[0.08] transition-colors duration-300 hover:border-lime-400/40 p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -182,10 +185,7 @@ export default function MethodologyView() {
 
       {/* 3. Three-Item Collapsible Principal FAQ */}
       <div className="flex flex-col gap-6">
-        <div className="pb-4 border-b border-white/10">
-          <span className="text-xs font-mono uppercase tracking-widest text-lime-400 mb-2 block">
-            Executive FAQ
-          </span>
+        <div className="pb-4 border-b border-white/[0.08]">
           <h2 className="text-2xl sm:text-3xl font-bold text-white">
             Questions School Leaders Ask
           </h2>
@@ -198,7 +198,7 @@ export default function MethodologyView() {
             return (
               <div
                 key={idx}
-                className="rounded-2xl border border-white/10 bg-zinc-950/80 overflow-hidden transition-all"
+                className="rounded-2xl bg-zinc-950/80 border border-white/[0.08] overflow-hidden transition-all"
               >
                 <button
                   type="button"
@@ -216,7 +216,7 @@ export default function MethodologyView() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
+                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3">
                     {faq.answer}
                   </div>
                 )}
@@ -227,7 +227,7 @@ export default function MethodologyView() {
       </div>
 
       {/* Bottom CTA Banner */}
-      <div className="rounded-3xl border border-lime-400/30 bg-gradient-to-b from-zinc-950 via-zinc-900/60 to-black p-8 sm:p-12 text-center relative overflow-hidden">
+      <div className="rounded-3xl bg-zinc-900/90 border border-lime-400/30 shadow-[0_0_30px_rgba(163,230,53,0.08)] p-8 sm:p-12 text-center relative overflow-hidden">
         <div className="relative z-10 max-w-xl mx-auto flex flex-col items-center">
           <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
             Schedule an On-Campus Walkthrough

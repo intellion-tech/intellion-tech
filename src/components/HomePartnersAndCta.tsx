@@ -12,11 +12,8 @@ export default function HomePartnersAndCta() {
       <div className="max-w-7xl mx-auto flex flex-col gap-14 sm:gap-16">
         {/* Strategic Partners Strip */}
         <div>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 sm:pb-8 border-b border-white/10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 sm:pb-8 border-b border-white/[0.08]">
             <div>
-              <div className="text-xs font-mono uppercase tracking-widest text-lime-400 mb-2">
-                Industry Partnerships
-              </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
                 Backed By <span className="text-lime-400">Engineering Leaders</span>
               </h2>
@@ -33,7 +30,7 @@ export default function HomePartnersAndCta() {
                 href={partner.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative rounded-2xl border border-white/10 bg-zinc-950/70 p-6 sm:p-7 hover:border-lime-400/40 hover:bg-zinc-900/60 transition-all duration-300 flex flex-col justify-between"
+                className="group relative rounded-2xl bg-zinc-950/80 border border-white/[0.08] transition-colors duration-300 hover:border-lime-400/40 p-6 sm:p-7 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-5">
@@ -70,17 +67,13 @@ export default function HomePartnersAndCta() {
         </div>
 
         {/* Clean Bottom Banner CTA Linking to /partner */}
-        <div className="relative rounded-3xl border border-lime-400/30 bg-gradient-to-b from-zinc-900/80 via-zinc-950 to-black p-8 sm:p-12 md:p-14 overflow-hidden text-center shadow-[0_0_40px_rgba(163,230,53,0.1)]">
+        <div className="relative rounded-3xl bg-zinc-900/90 border border-lime-400/30 shadow-[0_0_30px_rgba(163,230,53,0.08)] p-8 sm:p-12 md:p-14 overflow-hidden text-center">
           {/* Ambient Glow */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
             <div className="w-[500px] h-[250px] bg-lime-400/[0.06] blur-[100px] rounded-full" />
           </div>
 
           <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-lime-400/30 bg-lime-400/10 text-lime-400 text-xs font-mono uppercase tracking-widest mb-4">
-              <span>Next Step for School Leadership</span>
-            </div>
-
             <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-3">
               Ready to Deploy Real <span className="text-lime-400">AI &amp; Robotics</span> on Campus?
             </h3>

@@ -137,8 +137,8 @@ export default function HardwareExplorer() {
 
   return (
     <div className="w-full flex flex-col gap-12 sm:gap-14">
-      {/* 1. Marquee Hardware Ticker */}
-      <div className="w-full overflow-hidden border-y border-white/10 bg-zinc-950/60 py-3 relative">
+      {/* 1. Marquee Hardware Ticker with edge fade masks */}
+      <div className="w-full overflow-hidden border-y border-white/[0.08] bg-zinc-950/60 py-3 relative [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
         <div className="flex gap-8 whitespace-nowrap animate-marquee">
           {TICKER_ITEMS.concat(TICKER_ITEMS).map((item, idx) => (
             <div key={idx} className="flex items-center gap-2.5 text-xs font-mono text-zinc-400">
@@ -149,31 +149,25 @@ export default function HardwareExplorer() {
         </div>
       </div>
 
-      {/* 2. Filter Pills Navigation */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-2">
-          {CATEGORIES.map((cat) => {
-            const isActive = activeCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-mono transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-lime-400 text-black font-bold shadow-[0_0_15px_rgba(163,230,53,0.3)]"
-                    : "bg-zinc-950 border border-white/10 text-zinc-400 hover:text-white hover:border-white/20"
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="text-xs font-mono text-zinc-500">
-          Showing <span className="text-lime-400 font-bold">{filteredItems.length}</span> lab components
-        </div>
+      {/* 2. Filter Pills Navigation (Clean Executive Alignment) */}
+      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        {CATEGORIES.map((cat) => {
+          const isActive = activeCategory === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setActiveCategory(cat)}
+              className={`px-4 py-2 rounded-full text-xs font-mono transition-all cursor-pointer ${
+                isActive
+                  ? "bg-lime-400 text-black font-bold shadow-[0_0_15px_rgba(163,230,53,0.3)]"
+                  : "bg-zinc-950 border border-white/10 text-zinc-400 hover:text-white hover:border-white/20"
+              }`}
+            >
+              {cat}
+            </button>
+          );
+        })}
       </div>
 
       {/* 3. Filterable Hardware Cards Grid */}
@@ -184,7 +178,7 @@ export default function HardwareExplorer() {
           return (
             <div
               key={item.id}
-              className="group relative rounded-2xl border border-white/10 bg-zinc-950/70 p-6 hover:border-lime-400/40 hover:bg-zinc-900/60 transition-all flex flex-col justify-between"
+              className="group relative rounded-2xl bg-zinc-950/80 border border-white/[0.08] transition-colors duration-300 hover:border-lime-400/40 p-6 flex flex-col justify-between"
             >
               <div>
                 {/* Top Bar: Icon + Category Badge */}
@@ -207,7 +201,7 @@ export default function HardwareExplorer() {
               </div>
 
               {/* Card Footer: Verified Badge */}
-              <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-zinc-500">
+              <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-[11px] text-zinc-500">
                 <span className="flex items-center gap-1.5 text-zinc-400">
                   <CheckCircle2 className="size-3.5 text-lime-400" />
                   <span>Lab Grade Verified</span>
@@ -220,7 +214,7 @@ export default function HardwareExplorer() {
       </div>
 
       {/* 4. Bottom CTA Banner */}
-      <div className="rounded-3xl border border-lime-400/30 bg-gradient-to-b from-zinc-950 via-zinc-900/60 to-black p-8 sm:p-12 text-center relative overflow-hidden">
+      <div className="rounded-3xl bg-zinc-900/90 border border-lime-400/30 shadow-[0_0_30px_rgba(163,230,53,0.08)] p-8 sm:p-12 text-center relative overflow-hidden">
         <div className="relative z-10 max-w-xl mx-auto flex flex-col items-center">
           <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
             Request Complete Lab Bill of Materials (BOM)

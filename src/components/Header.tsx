@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { MenuToggleIcon } from "@/components/ui/menu-toggle-icon";
 import { useScroll } from "@/components/ui/use-scroll";
@@ -109,15 +109,10 @@ export default function Header() {
                     key={route.href}
                     href={route.href}
                     className={cn(
-                      buttonVariants({
-                        variant: "ghost",
-                        size: "sm",
-                        className:
-                          "text-sm font-sans font-medium tracking-normal px-3.5 py-2 rounded-full transition-colors cursor-pointer",
-                      }),
+                      "relative text-sm font-sans font-medium tracking-normal px-3.5 py-2 rounded-full transition-colors cursor-pointer",
                       active
-                        ? "text-lime-400 bg-white/10"
-                        : "text-zinc-300 hover:text-white hover:bg-white/10",
+                        ? "text-lime-400 font-semibold after:absolute after:bottom-0.5 after:left-3.5 after:right-3.5 after:h-[2px] after:bg-lime-400 after:rounded-full after:shadow-[0_0_8px_rgba(163,230,53,0.8)]"
+                        : "text-zinc-300 hover:text-white hover:bg-white/5",
                     )}
                   >
                     {route.label}
@@ -156,30 +151,6 @@ export default function Header() {
               </button>
             </div>
           </nav>
-        </div>
-
-        {/* Mobile Horizontal Sub-Header Strip: Highlights active route via usePathname() */}
-        <div className="md:hidden w-full border-t border-white/10 bg-black/90 backdrop-blur-xl px-3 py-1.5 overflow-x-auto scrollbar-none">
-          <div className="flex items-center gap-1.5 min-w-max justify-start min-[400px]:justify-center min-[400px]:mx-auto px-1">
-            {NAVIGATION_ROUTES.map((route) => {
-              const active = isRouteActive(route.href);
-              return (
-                <Link
-                  key={route.href}
-                  href={route.href}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    "px-3 py-1.5 rounded-full text-xs font-sans font-medium transition-all shrink-0 cursor-pointer",
-                    active
-                      ? "bg-lime-400 text-black font-bold shadow-[0_0_12px_rgba(163,230,53,0.35)]"
-                      : "text-zinc-300 hover:text-white bg-white/[0.05] border border-white/10 active:bg-white/15",
-                  )}
-                >
-                  {route.label}
-                </Link>
-              );
-            })}
-          </div>
         </div>
       </header>
 

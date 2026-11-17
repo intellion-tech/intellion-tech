@@ -20,9 +20,6 @@ export default function ProgramsPage() {
       <div className="relative z-10 max-w-7xl mx-auto flex flex-col gap-12 sm:gap-14">
         {/* Compact Page Header */}
         <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-lime-400/30 bg-lime-400/10 text-lime-400 text-xs font-mono uppercase tracking-widest mb-4">
-            <span>Academic Curriculum</span>
-          </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3">
             K-12 <span className="text-lime-400">AI &amp; Robotics Curriculum</span>
           </h1>
@@ -35,7 +32,7 @@ export default function ProgramsPage() {
         <ProgramsExplorer />
 
         {/* Bottom CTA Banner */}
-        <div className="rounded-3xl border border-lime-400/30 bg-gradient-to-b from-zinc-950 via-zinc-900/60 to-black p-8 sm:p-12 text-center relative overflow-hidden">
+        <div className="rounded-3xl bg-zinc-900/90 border border-lime-400/30 shadow-[0_0_30px_rgba(163,230,53,0.08)] p-8 sm:p-12 text-center relative overflow-hidden">
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
             <div className="w-[450px] h-[200px] bg-lime-400/[0.05] blur-[90px] rounded-full" />
           </div>

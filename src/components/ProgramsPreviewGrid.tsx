@@ -12,11 +12,8 @@ export default function ProgramsPreviewGrid() {
     <section className="relative z-20 w-full bg-black text-white py-16 sm:py-20 px-4 sm:px-6 md:px-10 border-t border-white/10">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 sm:pb-10 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 sm:pb-10 border-b border-white/[0.08]">
           <div>
-            <div className="text-xs font-mono uppercase tracking-widest text-lime-400 mb-2">
-              Academic Pathway
-            </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
               Flagship <span className="text-lime-400">Programs</span>
             </h2>
@@ -35,7 +32,7 @@ export default function ProgramsPreviewGrid() {
               <Link
                 key={prog.id}
                 href="/programs"
-                className="group relative rounded-2xl border border-white/10 bg-zinc-950/70 p-5 sm:p-6 hover:border-lime-400/40 hover:bg-zinc-900/60 transition-all duration-300 flex flex-col justify-between cursor-pointer"
+                className="group relative rounded-2xl bg-zinc-950/80 border border-white/[0.08] transition-colors duration-300 hover:border-lime-400/40 p-5 sm:p-6 flex flex-col justify-between cursor-pointer"
               >
                 {/* Subtle Hover Glow */}
                 <div className="pointer-events-none absolute -top-14 -right-14 size-32 rounded-full bg-lime-400/[0.03] blur-xl group-hover:bg-lime-400/[0.08] transition-colors" />

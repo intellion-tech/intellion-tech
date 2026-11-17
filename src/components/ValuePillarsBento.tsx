@@ -17,11 +17,8 @@ export default function ValuePillarsBento() {
     <section className="relative z-20 w-full bg-black text-white py-16 sm:py-20 px-4 sm:px-6 md:px-10 border-t border-white/10">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 sm:pb-10 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 sm:pb-10 border-b border-white/[0.08]">
           <div>
-            <div className="text-xs font-mono uppercase tracking-widest text-lime-400 mb-2">
-              Institutional Value
-            </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
               Why Schools Partner With <span className="text-lime-400">Ilm Tech</span>
             </h2>
@@ -40,7 +37,7 @@ export default function ValuePillarsBento() {
             return (
               <div
                 key={pillar.id}
-                className="group relative rounded-2xl border border-white/10 bg-zinc-950/70 p-6 sm:p-7 hover:border-lime-400/40 hover:bg-zinc-900/60 transition-all duration-300 flex flex-col justify-between"
+                className="group relative rounded-2xl bg-zinc-950/80 border border-white/[0.08] transition-colors duration-300 hover:border-lime-400/40 p-6 sm:p-7 flex flex-col justify-between"
               >
                 {/* Subtle Hover Glow */}
                 <div className="pointer-events-none absolute -top-16 -right-16 size-36 rounded-full bg-lime-400/[0.04] blur-2xl group-hover:bg-lime-400/[0.1] transition-colors" />

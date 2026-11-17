@@ -71,7 +71,7 @@ export default function ContactForm() {
 
   if (isSubmitted) {
     return (
-      <div className="rounded-3xl border border-lime-400/40 bg-zinc-950/90 p-8 sm:p-10 flex flex-col justify-center items-center text-center space-y-5 shadow-[0_0_40px_rgba(163,230,53,0.15)] backdrop-blur-xl">
+      <div className="rounded-3xl bg-zinc-900/90 border border-lime-400/30 shadow-[0_0_30px_rgba(163,230,53,0.08)] p-8 sm:p-10 flex flex-col justify-center items-center text-center space-y-5 backdrop-blur-xl">
         <div className="size-14 rounded-full bg-lime-400/10 border border-lime-400 flex items-center justify-center text-lime-400">
           <Sparkles className="size-7" />
         </div>
@@ -124,7 +124,7 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-white/15 bg-zinc-950/80 p-6 sm:p-8 space-y-4 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+      className="rounded-3xl bg-zinc-950/80 border border-white/[0.08] p-6 sm:p-8 space-y-4 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl"
     >
       <div>
         <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-1">

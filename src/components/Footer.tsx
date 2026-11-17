@@ -95,7 +95,7 @@ export default function Footer() {
                   href={partner.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block p-3 rounded-xl border border-white/10 bg-zinc-950/60 hover:border-lime-400/40 hover:bg-zinc-900/80 transition-all"
+                  className="group block p-3 rounded-xl bg-zinc-950/80 border border-white/[0.08] transition-colors duration-300 hover:border-lime-400/40"
                 >
                   <div className="flex items-center justify-between text-xs mb-1">
                     <span className="font-semibold text-white group-hover:text-lime-400 transition-colors">

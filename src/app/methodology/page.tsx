@@ -18,9 +18,6 @@ export default function MethodologyPage() {
       <div className="relative z-10 max-w-7xl mx-auto flex flex-col gap-12 sm:gap-14">
         {/* Compact Page Header */}
         <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-lime-400/30 bg-lime-400/10 text-lime-400 text-xs font-mono uppercase tracking-widest mb-4">
-            <span>Implementation Framework</span>
-          </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3">
             Turnkey <span className="text-lime-400">Campus Implementation</span>
           </h1>
