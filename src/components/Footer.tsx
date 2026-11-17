@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, ArrowUp } from "lucide-react";
 import {
   NAVIGATION_ROUTES,
@@ -11,8 +12,18 @@ import {
 } from "@/data/siteContent";
 
 export default function Footer() {
+  const pathname = usePathname();
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+    document.documentElement.scrollTo?.({ top: 0, behavior: "smooth" });
+  };
+
+  const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname === "/") {
+      e.preventDefault();
+      scrollToTop();
+    }
   };
 
   return (
@@ -23,7 +34,8 @@ export default function Footer() {
           <div className="md:col-span-5 flex flex-col items-start gap-4">
             <Link
               href="/"
-              className="group flex items-center gap-3 select-none"
+              onClick={handleHomeClick}
+              className="group flex items-center gap-3 select-none cursor-pointer"
               aria-label="Ilm Tech Homepage"
             >
               <div className="relative size-10 shrink-0">
@@ -66,7 +78,8 @@ export default function Footer() {
                 <li key={route.href}>
                   <Link
                     href={route.href}
-                    className="text-zinc-400 hover:text-white hover:text-lime-400 transition-colors inline-flex items-center gap-1"
+                    onClick={route.href === "/" ? handleHomeClick : undefined}
+                    className="text-zinc-400 hover:text-white hover:text-lime-400 transition-colors inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>{route.label}</span>
                   </Link>

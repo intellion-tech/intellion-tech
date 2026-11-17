@@ -56,6 +56,15 @@ export default function Header() {
     return pathname.startsWith(href);
   };
 
+  const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    setOpen(false);
+    if (pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      document.documentElement.scrollTo?.({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
     <>
       <header
@@ -76,7 +85,7 @@ export default function Header() {
             {/* Left Brand Identity */}
             <Link
               href="/"
-              onClick={() => setOpen(false)}
+              onClick={handleHomeClick}
               className="group flex items-center gap-2 sm:gap-3 select-none cursor-pointer py-1 shrink-0"
               aria-label="Ilm Tech Homepage"
             >
@@ -108,6 +117,13 @@ export default function Header() {
                   <Link
                     key={route.href}
                     href={route.href}
+                    onClick={(e) => {
+                      if (route.href === "/" && pathname === "/") {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                        document.documentElement.scrollTo?.({ top: 0, behavior: "smooth" });
+                      }
+                    }}
                     className={cn(
                       "relative text-sm font-sans font-medium tracking-normal px-3.5 py-2 rounded-full transition-colors cursor-pointer",
                       active
@@ -163,8 +179,8 @@ export default function Header() {
             <div className="flex items-center justify-between pb-6 border-b border-white/10">
               <Link
                 href="/"
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-2.5"
+                onClick={handleHomeClick}
+                className="flex items-center gap-2.5 cursor-pointer"
               >
                 <div className="relative size-8 shrink-0">
                   <Image
@@ -199,7 +215,14 @@ export default function Header() {
                   <Link
                     key={route.href}
                     href={route.href}
-                    onClick={() => setOpen(false)}
+                    onClick={(e) => {
+                      setOpen(false);
+                      if (route.href === "/" && pathname === "/") {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                        document.documentElement.scrollTo?.({ top: 0, behavior: "smooth" });
+                      }
+                    }}
                     className={cn(
                       "flex items-center justify-between text-lg font-sans font-semibold tracking-wide py-3.5 px-4 rounded-2xl border transition-colors cursor-pointer",
                       active
