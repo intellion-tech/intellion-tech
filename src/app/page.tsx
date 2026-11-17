@@ -1,52 +1,36 @@
 import Preloader from "@/components/Preloader";
-import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import AboutSection from "@/components/AboutSection";
-import ProgramsShowcase from "@/components/ProgramsShowcase";
-import ImplementationTimeline from "@/components/ImplementationTimeline";
-import SkillsAndTools from "@/components/SkillsAndTools";
-import SponsorsSection from "@/components/SponsorsSection";
-import Footer from "@/components/Footer";
+import ValuePillarsBento from "@/components/ValuePillarsBento";
+import ProgramsPreviewGrid from "@/components/ProgramsPreviewGrid";
+import HomePartnersAndCta from "@/components/HomePartnersAndCta";
 
 export default function Home() {
   return (
     <div className="relative min-h-screen w-full max-w-full overflow-x-clip bg-black text-white selection:bg-lime-300 selection:text-lime-900 scrollbar-none">
-      {/* Curtain Preloader with split panels & sequential keywords */}
+      {/* Fast Curtain Preloader */}
       <Preloader />
 
-      {/* Fixed Navigation Header */}
-      <Header />
-
-      {/* Main Content Sections with clean sticky & relative z-10 layering */}
-      <main className="relative min-h-screen w-full max-w-full overflow-x-clip bg-black">
-        {/* Ambient Glows securely clipped to prevent any horizontal page shift or overflow */}
+      {/* Main Content Flow */}
+      <div className="relative w-full max-w-full overflow-x-clip bg-black">
+        {/* Ambient Subtle Glows */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
           <div className="absolute top-[25vh] left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-lime-400/[0.04] blur-[140px] rounded-full" />
-          <div className="absolute top-[140vh] -left-48 w-[600px] h-[400px] bg-lime-400/[0.025] blur-[150px] rounded-full" />
-          <div className="absolute top-[260vh] -right-48 w-[600px] h-[400px] bg-lime-400/[0.03] blur-[160px] rounded-full" />
+          <div className="absolute top-[120vh] -left-48 w-[600px] h-[400px] bg-lime-400/[0.025] blur-[150px] rounded-full" />
+          <div className="absolute top-[200vh] -right-48 w-[600px] h-[400px] bg-lime-400/[0.03] blur-[160px] rounded-full" />
         </div>
 
-        {/* Sticky Hero section */}
+        {/* 1. Interactive 3D Canvas Gimbal Hero (Tightened B2B Copy) */}
         <Hero />
 
-        {/* Scroll-Scrubbed About section with word-by-word reveal */}
-        <AboutSection />
+        {/* 2. Compact 3-Column Bento Grid: Why Schools Partner With Ilm Tech */}
+        <ValuePillarsBento />
 
-        {/* Programs Showcase section */}
-        <ProgramsShowcase />
+        {/* 3. Compact 4-Card Flagship Programs Preview Grid */}
+        <ProgramsPreviewGrid />
 
-        {/* Implementation Timeline section with animated vertical scroll-linked line */}
-        <ImplementationTimeline />
-
-        {/* Hardware & Tech Stack ecosystem grid */}
-        <SkillsAndTools />
-
-        {/* Official Corporate Sponsors & Strategic Partners */}
-        <SponsorsSection />
-
-        {/* B2B Institutional Contact & Footer */}
-        <Footer />
-      </main>
+        {/* 4. Strategic Partners Strip & Clean Bottom Banner CTA */}
+        <HomePartnersAndCta />
+      </div>
     </div>
   );
 }

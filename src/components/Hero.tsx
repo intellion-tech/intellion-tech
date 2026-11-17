@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, FileText } from "lucide-react";
 
@@ -356,35 +357,32 @@ export default function Hero() {
             Turnkey Robotics &amp; AI Labs for Schools
           </div>
 
-          {/* Main H1 Heading — Single Line Across Desktop, Clean Wrap on Mobile */}
-          <h1 className="select-none text-white font-bold font-sans tracking-tight leading-[1.15] sm:leading-tight text-[28px] xs:text-3xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-[64px] mb-4 sm:mb-6 break-words lg:whitespace-nowrap drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
-            Future-Proofing Schools with{" "}
-            <span className="text-lime-400">AI &amp; Robotics</span>
+          {/* Main H1 Heading — Tight B2B Headline */}
+          <h1 className="select-none text-white font-bold font-sans tracking-tight leading-[1.15] sm:leading-tight text-[28px] xs:text-3xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-[64px] mb-4 sm:mb-6 break-words drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+            Turnkey <span className="text-lime-400">AI &amp; Robotics Labs</span> for K-12 Schools.
           </h1>
 
-          {/* Subtitle Paragraph Centered */}
+          {/* Subtitle Paragraph Centered (1 Line) */}
           <p className="font-sans leading-relaxed tracking-normal text-white/80 text-sm sm:text-base md:text-lg lg:text-xl mb-8 sm:mb-9 max-w-2xl mx-auto drop-shadow-md px-2">
-            We partner with progressive K-12 institutions to deploy turnkey Robotics labs,
-            hands-on Artificial Intelligence curricula, and real-world Data Science
-            programs—taught directly on your campus by industry engineers.
+            Hardware, curriculum, and trained instructors—delivered directly to your campus.
           </p>
 
           {/* Hero Action Buttons Centered with 48px+ touch targets on Mobile */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto max-w-xs sm:max-w-none">
-            <a
-              href="#contact"
+            <Link
+              href="/partner"
               className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-lime-400 text-black font-sans font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-lime-300 transition-all duration-300 shadow-[0_0_25px_rgba(163,230,53,0.35)] hover:shadow-[0_0_35px_rgba(163,230,53,0.55)] hover:scale-[1.02] active:scale-[0.98] text-center"
             >
-              <span>Book a Free Campus Demo</span>
+              <span>Book a Campus Demo</span>
               <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-            <a
-              href="#programs"
+            </Link>
+            <Link
+              href="/programs"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full border border-white/20 bg-black/40 backdrop-blur-md text-white/90 font-sans font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-white/10 hover:border-lime-400/40 transition-all duration-300 text-center"
             >
               <FileText className="size-3.5 text-lime-400" />
-              <span>Explore Curricula</span>
-            </a>
+              <span>Explore Programs</span>
+            </Link>
           </div>
         </motion.div>
 

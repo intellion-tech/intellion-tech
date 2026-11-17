@@ -1,31 +1,30 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { MenuToggleIcon } from "@/components/ui/menu-toggle-icon";
 import { useScroll } from "@/components/ui/use-scroll";
 import { X } from "lucide-react";
+import { NAVIGATION_ROUTES, CTA_ROUTE } from "@/data/siteContent";
 
-const links = [
-  { label: "About", href: "#about" },
-  { label: "Programs", href: "#programs" },
-  { label: "Implementation", href: "#roadmap" },
-  { label: "Lab Stack", href: "#stack" },
-];
+const emptySubscribe = () => () => {};
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("");
+  const pathname = usePathname();
   const scrolled = useScroll(10);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // Client hydration check without synchronous setState in effect (React 19 compliant)
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 
   // Lock body scroll when mobile drawer is open
   useEffect(() => {
@@ -50,47 +49,11 @@ export default function Header() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [open]);
 
-  // Track active section on scroll to highlight nav items
-  useEffect(() => {
-    const sectionIds = ["about", "programs", "roadmap", "stack", "contact"];
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 200;
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const id = sectionIds[i];
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollPosition) {
-          setActiveSection(`#${id}`);
-          return;
-        }
-      }
-      setActiveSection("");
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const handleLogoClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (open) {
-      setOpen(false);
+  const isRouteActive = (href: string) => {
+    if (href === "/") {
+      return pathname === "/";
     }
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-    if (window.location.hash) {
-      window.history.pushState(null, "", window.location.pathname);
-    }
-  };
-
-  const handleNavClick = (href: string) => {
-    setOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    return pathname.startsWith(href);
   };
 
   return (
@@ -113,9 +76,9 @@ export default function Header() {
             {/* Left Brand Identity */}
             <Link
               href="/"
-              onClick={handleLogoClick}
+              onClick={() => setOpen(false)}
               className="group flex items-center gap-2 sm:gap-3 select-none cursor-pointer py-1 shrink-0"
-              aria-label="Ilm Tech Homepage - Back to Top"
+              aria-label="Ilm Tech Homepage"
             >
               <div className="relative flex items-center justify-center size-8 sm:size-9 md:size-10 shrink-0">
                 <Image
@@ -139,11 +102,12 @@ export default function Header() {
 
             {/* Desktop Navigation Links & CTA */}
             <div className="hidden items-center gap-1 lg:gap-2 md:flex">
-              {links.map((link) => {
-                const isActive = activeSection === link.href;
+              {NAVIGATION_ROUTES.map((route) => {
+                const active = isRouteActive(route.href);
                 return (
-                  <a
-                    key={link.label}
+                  <Link
+                    key={route.href}
+                    href={route.href}
                     className={cn(
                       buttonVariants({
                         variant: "ghost",
@@ -151,50 +115,35 @@ export default function Header() {
                         className:
                           "text-sm font-sans font-medium tracking-normal px-3.5 py-2 rounded-full transition-colors cursor-pointer",
                       }),
-                      isActive
+                      active
                         ? "text-lime-400 bg-white/10"
-                        : "text-zinc-300 hover:text-white hover:bg-white/10"
+                        : "text-zinc-300 hover:text-white hover:bg-white/10",
                     )}
-                    href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(link.href);
-                    }}
                   >
-                    {link.label}
-                  </a>
+                    {route.label}
+                  </Link>
                 );
               })}
+
               <Button
                 size="sm"
                 asChild
                 className="ml-3 bg-lime-400 text-black hover:bg-lime-300 font-sans text-xs sm:text-sm font-bold uppercase tracking-wider px-5 py-2.5 rounded-full shadow-[0_0_18px_rgba(163,230,53,0.35)] hover:shadow-[0_0_24px_rgba(163,230,53,0.55)] transition-all cursor-pointer"
               >
-                <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick("#contact");
-                  }}
-                >
-                  Partner With Us
-                </a>
+                <Link href={CTA_ROUTE.href}>{CTA_ROUTE.label}</Link>
               </Button>
             </div>
 
             {/* Mobile Actions: Responsive Partner CTA + Hamburger Menu */}
             <div className="flex items-center gap-2 md:hidden">
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("#contact");
-                }}
+              <Link
+                href={CTA_ROUTE.href}
+                onClick={() => setOpen(false)}
                 className="px-3 sm:px-3.5 py-1.5 rounded-full bg-lime-400 text-black font-sans font-bold text-xs uppercase tracking-wider shadow-[0_0_12px_rgba(163,230,53,0.3)] active:bg-lime-300 transition-all cursor-pointer shrink-0"
               >
                 <span>Partner</span>
                 <span className="hidden min-[380px]:inline"> With Us</span>
-              </a>
+              </Link>
 
               <button
                 type="button"
@@ -209,28 +158,25 @@ export default function Header() {
           </nav>
         </div>
 
-        {/* Mobile Horizontal Sub-Header: Bulletproof flex-start alignment prevents left-side clipping on narrow phones */}
+        {/* Mobile Horizontal Sub-Header Strip: Highlights active route via usePathname() */}
         <div className="md:hidden w-full border-t border-white/10 bg-black/90 backdrop-blur-xl px-3 py-1.5 overflow-x-auto scrollbar-none">
           <div className="flex items-center gap-1.5 min-w-max justify-start min-[400px]:justify-center min-[400px]:mx-auto px-1">
-            {links.map((link) => {
-              const isActive = activeSection === link.href;
+            {NAVIGATION_ROUTES.map((route) => {
+              const active = isRouteActive(route.href);
               return (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(link.href);
-                  }}
+                <Link
+                  key={route.href}
+                  href={route.href}
+                  onClick={() => setOpen(false)}
                   className={cn(
                     "px-3 py-1.5 rounded-full text-xs font-sans font-medium transition-all shrink-0 cursor-pointer",
-                    isActive
+                    active
                       ? "bg-lime-400 text-black font-bold shadow-[0_0_12px_rgba(163,230,53,0.35)]"
-                      : "text-zinc-300 hover:text-white bg-white/[0.05] border border-white/10 active:bg-white/15"
+                      : "text-zinc-300 hover:text-white bg-white/[0.05] border border-white/10 active:bg-white/15",
                   )}
                 >
-                  {link.label}
-                </a>
+                  {route.label}
+                </Link>
               );
             })}
           </div>
@@ -244,7 +190,11 @@ export default function Header() {
           <div className="fixed inset-0 z-[9999] bg-black/98 backdrop-blur-2xl flex flex-col justify-between p-6 overflow-y-auto md:hidden">
             {/* Top Row with Logo & Close Button */}
             <div className="flex items-center justify-between pb-6 border-b border-white/10">
-              <div className="flex items-center gap-2.5">
+              <Link
+                href="/"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-2.5"
+              >
                 <div className="relative size-8 shrink-0">
                   <Image
                     src="/ilm-emblem.png"
@@ -258,56 +208,53 @@ export default function Header() {
                   <span className="text-white">Ilm</span>
                   <span className="text-lime-400">Tech</span>
                 </div>
-              </div>
+              </Link>
 
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="size-10 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white active:scale-95 transition-all"
+                className="size-10 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white active:scale-95 transition-all cursor-pointer"
                 aria-label="Close menu"
               >
                 <X className="size-5" />
               </button>
             </div>
 
-            {/* Menu Links */}
+            {/* Menu Links with Active Highlight */}
             <div className="flex flex-col gap-3 py-6">
-              {links.map((link) => {
-                const isActive = activeSection === link.href;
+              {NAVIGATION_ROUTES.map((route) => {
+                const active = isRouteActive(route.href);
                 return (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(link.href);
-                    }}
+                  <Link
+                    key={route.href}
+                    href={route.href}
+                    onClick={() => setOpen(false)}
                     className={cn(
                       "flex items-center justify-between text-lg font-sans font-semibold tracking-wide py-3.5 px-4 rounded-2xl border transition-colors cursor-pointer",
-                      isActive
+                      active
                         ? "bg-lime-400/10 border-lime-400/50 text-lime-400"
-                        : "bg-white/[0.03] border-white/10 text-zinc-100 active:text-lime-400"
+                        : "bg-white/[0.03] border-white/10 text-zinc-100 active:text-lime-400",
                     )}
                   >
-                    <span>{link.label}</span>
+                    <span>{route.label}</span>
                     <span className="text-zinc-500 text-sm">→</span>
-                  </a>
+                  </Link>
                 );
               })}
             </div>
 
             {/* Bottom Actions */}
             <div className="flex flex-col gap-4 pt-6 border-t border-white/10">
-              <button
-                type="button"
-                onClick={() => handleNavClick("#contact")}
-                className="w-full bg-lime-400 text-black active:bg-lime-300 font-sans font-bold text-sm uppercase tracking-wider py-4 rounded-full shadow-[0_0_20px_rgba(163,230,53,0.35)] cursor-pointer"
+              <Link
+                href={CTA_ROUTE.href}
+                onClick={() => setOpen(false)}
+                className="w-full text-center bg-lime-400 text-black active:bg-lime-300 font-sans font-bold text-sm uppercase tracking-wider py-4 rounded-full shadow-[0_0_20px_rgba(163,230,53,0.35)] cursor-pointer block"
               >
-                Partner With Us
-              </button>
+                {CTA_ROUTE.label}
+              </Link>
 
-              <div className="flex items-center justify-between text-xs text-white/50 pt-1 px-1">
-                <span>K-12 STEM ECOSYSTEM</span>
+              <div className="flex items-center justify-between text-xs text-white/50 pt-1 px-1 font-mono">
+                <span>K-12 AI &amp; ROBOTICS</span>
                 <span>© 2026 Ilm Tech</span>
               </div>
             </div>

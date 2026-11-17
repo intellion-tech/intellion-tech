@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ScrollRestoration from "@/components/ScrollRestoration";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
@@ -61,7 +63,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-black text-white antialiased selection:bg-lime-300 selection:text-lime-900 scrollbar-none overflow-x-clip max-w-full w-full">
         <ScrollRestoration />
-        {children}
+        <Header />
+        <main className="flex-1 w-full max-w-full">{children}</main>
+        <Footer />
       </body>
     </html>
   );

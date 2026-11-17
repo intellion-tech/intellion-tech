@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Sparkles, Hammer, Rocket, ArrowRight } from "lucide-react";
 
@@ -161,13 +162,13 @@ export default function ImplementationTimeline() {
             </div>
           </div>
 
-          <a
-            href="#contact"
+          <Link
+            href="/partner"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[44px] rounded-full bg-white/10 hover:bg-lime-400 hover:text-black font-mono font-semibold text-xs uppercase tracking-wider text-white transition-all duration-300 shrink-0 text-center cursor-pointer"
           >
             <span>Request School Proposal</span>
             <ArrowRight className="size-3.5" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

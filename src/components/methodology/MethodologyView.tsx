@@ -1,0 +1,250 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { IMPLEMENTATION_STAGES } from "@/data/siteContent";
+import {
+  GraduationCap,
+  Cpu,
+  FileCheck,
+  ShieldCheck,
+  ChevronDown,
+  ArrowUpRight,
+  Sparkles,
+  Bot,
+  CircuitBoard,
+} from "lucide-react";
+
+const STAGE_ICONS = [Sparkles, CircuitBoard, Bot];
+
+const ZERO_BURDEN_CARDS = [
+  {
+    title: "Trained Instructors Provided",
+    description: "Certified engineers conduct all weekly practical sessions on your campus.",
+    icon: GraduationCap,
+    badge: "Staff Included",
+  },
+  {
+    title: "Complete Hardware Kits",
+    description: "Industrial microcontrollers, sensors, and wiring for every student bench.",
+    icon: Cpu,
+    badge: "Zero Sourcing",
+  },
+  {
+    title: "Lesson Plans & Assessments",
+    description: "Turnkey syllabi, grading rubrics, and project portfolios fully prepared.",
+    icon: FileCheck,
+    badge: "100% Ready",
+  },
+  {
+    title: "Ongoing Lab Maintenance",
+    description: "All hardware repairs, component replacements, and software updates covered.",
+    icon: ShieldCheck,
+    badge: "Full SLA",
+  },
+];
+
+const FAQS = [
+  {
+    question: "How does this integrate into our existing school timetable?",
+    answer:
+      "Modular 40-minute lessons slot directly into your standard weekly schedule or science periods. We adapt to your term dates with zero disruption to academic exams.",
+  },
+  {
+    question: "Do our existing school teachers need robotics or AI experience?",
+    answer:
+      "Zero preparation required. Ilm Tech provides certified engineers who handle all lab setup, hands-on instruction, troubleshooting, and student assessments.",
+  },
+  {
+    question: "What happens if student hardware or sensors get damaged?",
+    answer:
+      "All component repairs, spares, and sensor replacements are 100% managed and replaced by Ilm Tech at no additional cost under our turnkey operational agreement.",
+  },
+];
+
+export default function MethodologyView() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const toggleFaq = (idx: number) => {
+    setOpenFaq(openFaq === idx ? null : idx);
+  };
+
+  return (
+    <div className="w-full flex flex-col gap-16">
+      {/* 1. Three-Stage Implementation Roadmap */}
+      <div className="flex flex-col gap-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10">
+          <div>
+            <span className="text-xs font-mono uppercase tracking-widest text-lime-400 mb-2 block">
+              3-Stage Framework
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              Progressive Engineering Roadmap
+            </h2>
+          </div>
+          <p className="text-zinc-400 text-xs sm:text-sm max-w-md leading-relaxed">
+            Multi-year skill development progressing from circuits to autonomous computer vision.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {IMPLEMENTATION_STAGES.map((stage, idx) => {
+            const Icon = STAGE_ICONS[idx] || Sparkles;
+
+            return (
+              <div
+                key={stage.step}
+                className="group relative rounded-2xl border border-white/10 bg-zinc-950/70 p-6 sm:p-7 hover:border-lime-400/40 hover:bg-zinc-900/60 transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-mono text-2xl font-bold text-lime-400">
+                      {stage.step}
+                    </span>
+                    <span className="font-mono text-[10px] text-zinc-300 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full">
+                      {stage.grades}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2 mb-2">
+                    <Icon className="size-4 text-lime-400 shrink-0" />
+                    <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-lime-300 transition-colors">
+                      {stage.title}
+                    </h3>
+                  </div>
+
+                  <div className="text-xs font-mono text-zinc-400 mb-3">
+                    {stage.subtitle}
+                  </div>
+
+                  <p className="text-xs text-zinc-400 leading-relaxed mb-4">
+                    {stage.description}
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-white/10 text-[11px] font-mono text-lime-400 flex items-center justify-between">
+                  <span>Stage {stage.step} Deliverable</span>
+                  <span className="text-zinc-500">Working Build</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 2. Four-Card Zero School Burden Grid */}
+      <div className="flex flex-col gap-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10">
+          <div>
+            <span className="text-xs font-mono uppercase tracking-widest text-lime-400 mb-2 block">
+              Operational Peace of Mind
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              Zero School Burden Architecture
+            </h2>
+          </div>
+          <p className="text-zinc-400 text-xs sm:text-sm max-w-md leading-relaxed">
+            We handle equipment, instruction, and safety so your faculty can focus on core academics.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {ZERO_BURDEN_CARDS.map((card, idx) => {
+            const Icon = card.icon;
+
+            return (
+              <div
+                key={idx}
+                className="rounded-2xl border border-white/10 bg-zinc-950/70 p-6 flex flex-col justify-between hover:border-lime-400/30 transition-all"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="size-10 rounded-xl bg-lime-400/10 border border-lime-400/20 flex items-center justify-center text-lime-400">
+                      <Icon className="size-5" />
+                    </div>
+                    <span className="font-mono text-[10px] text-lime-400 bg-lime-400/10 border border-lime-400/20 px-2 py-0.5 rounded">
+                      {card.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="text-sm sm:text-base font-bold text-white mb-2">
+                    {card.title}
+                  </h3>
+                  <p className="text-xs text-zinc-400 leading-relaxed">
+                    {card.description}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 3. Three-Item Collapsible Principal FAQ */}
+      <div className="flex flex-col gap-6">
+        <div className="pb-4 border-b border-white/10">
+          <span className="text-xs font-mono uppercase tracking-widest text-lime-400 mb-2 block">
+            Executive FAQ
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">
+            Questions School Leaders Ask
+          </h2>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          {FAQS.map((faq, idx) => {
+            const isOpen = openFaq === idx;
+
+            return (
+              <div
+                key={idx}
+                className="rounded-2xl border border-white/10 bg-zinc-950/80 overflow-hidden transition-all"
+              >
+                <button
+                  type="button"
+                  onClick={() => toggleFaq(idx)}
+                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-white/5 transition-colors cursor-pointer"
+                >
+                  <span className="text-sm sm:text-base font-bold text-white">
+                    {faq.question}
+                  </span>
+                  <ChevronDown
+                    className={`size-4 text-lime-400 shrink-0 transition-transform duration-200 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {isOpen && (
+                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
+                    {faq.answer}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Bottom CTA Banner */}
+      <div className="rounded-3xl border border-lime-400/30 bg-gradient-to-b from-zinc-950 via-zinc-900/60 to-black p-8 sm:p-12 text-center relative overflow-hidden">
+        <div className="relative z-10 max-w-xl mx-auto flex flex-col items-center">
+          <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
+            Schedule an On-Campus Walkthrough
+          </h3>
+          <p className="text-zinc-400 text-xs sm:text-sm mb-6 leading-relaxed">
+            We inspect your available room space and build a tailored timetable proposal.
+          </p>
+          <Link
+            href="/partner"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-lime-400 text-black font-sans font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-lime-300 shadow-[0_0_24px_rgba(163,230,53,0.35)] transition-all cursor-pointer"
+          >
+            <span>Book Implementation Consultation</span>
+            <ArrowUpRight className="size-4" />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+

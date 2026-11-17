@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Clock,
@@ -633,13 +634,13 @@ export default function ProgramsShowcase() {
                     </p>
 
                     {/* Primary CTA Button */}
-                    <a
-                      href="#contact"
+                    <Link
+                      href="/partner"
                       className="w-full py-4 px-6 rounded-2xl bg-lime-400 text-black font-mono font-bold text-xs uppercase tracking-wider hover:bg-lime-300 hover:shadow-[0_0_30px_rgba(163,230,53,0.4)] hover:scale-[1.01] active:scale-[0.99] transition-all text-center flex items-center justify-center gap-2 mb-8 cursor-pointer"
                     >
                       <span>Request Enrollment</span>
                       <ArrowUpRight className="size-4" />
-                    </a>
+                    </Link>
 
                     {/* Checkmark List */}
                     <div className="space-y-3.5 mb-8">
