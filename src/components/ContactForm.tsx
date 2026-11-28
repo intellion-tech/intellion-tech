@@ -11,7 +11,7 @@ const PROGRAM_INTERESTS = [
 ];
 
 const WHATSAPP_URL =
-  "https://wa.me/923000000000?text=Hello%20Ilm%20Tech%2C%20we%20just%20submitted%20a%20campus%20demo%20request%20for%20our%20school%20and%20would%20like%20to%20connect.";
+  "https://wa.me/923000000000?text=Hello%20Intellion%20Tech%2C%20we%20just%20submitted%20a%20campus%20demo%20request%20for%20our%20school%20and%20would%20like%20to%20connect.";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({

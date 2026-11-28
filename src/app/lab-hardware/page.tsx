@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import HardwareExplorer from "@/components/hardware/HardwareExplorer";
 
 export const metadata: Metadata = {
-  title: "Industry-Standard Lab Equipment | Ilm Tech — Real Hardware",
+  title: "Industry-Standard Lab Equipment | Intellion Tech — Real Hardware",
   description:
     "Explore our industrial microcontrollers, physical sensors, embedded circuits, and edge AI hardware inventory.",
 };

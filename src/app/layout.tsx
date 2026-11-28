@@ -26,7 +26,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Ilm Tech — Turnkey AI, Robotics & Data Science Labs for Schools",
+  title: "Intellion Tech — Turnkey AI, Robotics & Data Science Labs for Schools",
   description:
     "Turnkey B2B STEM infrastructure, lab engineering, and world-class curricula partnering with K-12 and high schools to cultivate the next generation of deep-tech leaders.",
   keywords: [
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     "STEM Lab Infrastructure",
     "School Lab Setup",
   ],
-  authors: [{ name: "Ilm Tech" }],
+  authors: [{ name: "Intellion Tech" }],
   icons: {
     icon: "/icon.png",
     apple: "/icon.png",

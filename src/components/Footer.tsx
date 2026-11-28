@@ -36,19 +36,19 @@ export default function Footer() {
               href="/"
               onClick={handleHomeClick}
               className="group flex items-center gap-3 select-none cursor-pointer"
-              aria-label="Ilm Tech Homepage"
+              aria-label="Intellion Tech Homepage"
             >
               <div className="relative size-10 shrink-0">
                 <Image
-                  src="/ilm-emblem.png"
-                  alt="Ilm Tech Emblem"
+                  src="/intellion-emblem.png"
+                  alt="Intellion Tech Emblem"
                   width={40}
                   height={40}
                   className="size-full object-contain drop-shadow-[0_0_12px_rgba(163,230,53,0.5)] group-hover:scale-105 transition-transform"
                 />
               </div>
               <div className="flex items-center gap-1 font-bold text-2xl tracking-tight leading-none">
-                <span className="text-white">Ilm</span>
+                <span className="text-white">Intellion</span>
                 <span className="text-lime-400">Tech</span>
               </div>
             </Link>
@@ -128,7 +128,7 @@ export default function Footer() {
 
         {/* Bottom Bar: Copyright & Back to Top */}
         <div className="flex flex-col sm:flex-row items-center justify-between pt-8 text-xs text-zinc-500 font-sans gap-4">
-          <p>© 2026 Ilm Tech. All rights reserved.</p>
+          <p>© 2026 Intellion Tech. All rights reserved.</p>
           <button
             type="button"
             onClick={scrollToTop}

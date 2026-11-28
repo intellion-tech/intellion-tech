@@ -22,7 +22,7 @@ export default function Home() {
         {/* 1. Interactive 3D Canvas Gimbal Hero (Tightened B2B Copy) */}
         <Hero />
 
-        {/* 2. Compact 3-Column Bento Grid: Why Schools Partner With Ilm Tech */}
+        {/* 2. Compact 3-Column Bento Grid: Why Schools Partner With Intellion Tech */}
         <ValuePillarsBento />
 
         {/* 3. Compact 4-Card Flagship Programs Preview Grid */}

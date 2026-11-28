@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Book a Campus Demo & Institutional Partnership | Ilm Tech",
+  title: "Book a Campus Demo & Institutional Partnership | Intellion Tech",
   description:
     "Request a free on-campus AI and robotics lab demonstration for your school leadership.",
 };
@@ -34,7 +34,7 @@ const TRUST_POINTS = [
 ];
 
 const WHATSAPP_DIRECT_URL =
-  "https://wa.me/923000000000?text=Hello%20Ilm%20Tech%2C%20I%20am%20contacting%20you%20from%20school%20leadership%20regarding%20an%20AI%20%26%20Robotics%20lab%20partnership.";
+  "https://wa.me/923000000000?text=Hello%20Intellion%20Tech%2C%20I%20am%20contacting%20you%20from%20school%20leadership%20regarding%20an%20AI%20%26%20Robotics%20lab%20partnership.";
 
 export default function PartnerPage() {
   return (
@@ -57,7 +57,7 @@ export default function PartnerPage() {
                 </h1>
 
                 <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed">
-                  Partner with Ilm Tech to deliver industrial microcontrollers, sensors, and computer vision directly in your classrooms.
+                  Partner with Intellion Tech to deliver industrial microcontrollers, sensors, and computer vision directly in your classrooms.
                 </p>
               </div>
 

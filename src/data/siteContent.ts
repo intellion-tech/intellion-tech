@@ -1,4 +1,4 @@
-// Ilm Tech — Central Structured Data Repository
+// Intellion Tech — Central Structured Data Repository
 // Multi-page architecture content model: concise, engineering-focused, zero fluff.
 
 export interface ValuePillar {

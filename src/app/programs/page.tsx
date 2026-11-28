@@ -4,7 +4,7 @@ import ProgramsExplorer from "@/components/programs/ProgramsExplorer";
 import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "K-12 AI & Robotics Curriculum | Ilm Tech",
+  title: "K-12 AI & Robotics Curriculum | Intellion Tech",
   description:
     "Modular hands-on AI, robotics, and physical computing curriculum for Grades 4 through 12.",
 };

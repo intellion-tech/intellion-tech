@@ -53,12 +53,12 @@ const FAQS = [
   {
     question: "Do our existing school teachers need robotics or AI experience?",
     answer:
-      "Zero preparation required. Ilm Tech provides certified engineers who handle all lab setup, hands-on instruction, troubleshooting, and student assessments.",
+      "Zero preparation required. Intellion Tech provides certified engineers who handle all lab setup, hands-on instruction, troubleshooting, and student assessments.",
   },
   {
     question: "What happens if student hardware or sensors get damaged?",
     answer:
-      "All component repairs, spares, and sensor replacements are 100% managed and replaced by Ilm Tech at no additional cost under our turnkey operational agreement.",
+      "All component repairs, spares, and sensor replacements are 100% managed and replaced by Intellion Tech at no additional cost under our turnkey operational agreement.",
   },
 ];
 

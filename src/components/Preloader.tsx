@@ -91,8 +91,8 @@ export default function Preloader() {
             className="h-20 sm:h-24 w-auto flex items-center justify-center p-2"
           >
             <Image
-              src="/ilm-logo.png"
-              alt="Ilm Tech Logo"
+              src="/intellion-logo.png"
+              alt="Intellion Tech Logo"
               width={240}
               height={90}
               className="h-full w-auto object-contain drop-shadow-[0_0_35px_rgba(163,230,53,0.45)]"

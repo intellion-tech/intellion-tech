@@ -87,12 +87,12 @@ export default function Header() {
               href="/"
               onClick={handleHomeClick}
               className="group flex items-center gap-2 sm:gap-3 select-none cursor-pointer py-1 shrink-0"
-              aria-label="Ilm Tech Homepage"
+              aria-label="Intellion Tech Homepage"
             >
               <div className="relative flex items-center justify-center size-8 sm:size-9 md:size-10 shrink-0">
                 <Image
-                  src="/ilm-emblem.png"
-                  alt="Ilm Tech Emblem"
+                  src="/intellion-emblem.png"
+                  alt="Intellion Tech Emblem"
                   width={48}
                   height={48}
                   className="size-full object-contain drop-shadow-[0_0_14px_rgba(163,230,53,0.5)] group-hover:scale-105 transition-transform duration-300"
@@ -101,7 +101,7 @@ export default function Header() {
               </div>
               <div className="flex items-center gap-1 font-bold text-lg sm:text-xl md:text-2xl tracking-tight leading-none">
                 <span className="text-white group-hover:text-zinc-200 transition-colors">
-                  Ilm
+                  Intellion
                 </span>
                 <span className="text-lime-400 group-hover:text-lime-300 transition-colors">
                   Tech
@@ -184,15 +184,15 @@ export default function Header() {
               >
                 <div className="relative size-8 shrink-0">
                   <Image
-                    src="/ilm-emblem.png"
-                    alt="Ilm Tech Emblem"
+                    src="/intellion-emblem.png"
+                    alt="Intellion Tech Emblem"
                     width={32}
                     height={32}
                     className="size-full object-contain drop-shadow-[0_0_12px_rgba(163,230,53,0.5)]"
                   />
                 </div>
                 <div className="flex items-center gap-1 font-bold text-xl tracking-tight">
-                  <span className="text-white">Ilm</span>
+                  <span className="text-white">Intellion</span>
                   <span className="text-lime-400">Tech</span>
                 </div>
               </Link>
@@ -249,7 +249,7 @@ export default function Header() {
 
               <div className="flex items-center justify-between text-xs text-white/50 pt-1 px-1 font-mono">
                 <span>K-12 AI &amp; ROBOTICS</span>
-                <span>© 2026 Ilm Tech</span>
+                <span>© 2026 Intellion Tech</span>
               </div>
             </div>
           </div>,

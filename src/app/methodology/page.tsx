@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import MethodologyView from "@/components/methodology/MethodologyView";
 
 export const metadata: Metadata = {
-  title: "Turnkey Campus Implementation | Ilm Tech — How It Works",
+  title: "Turnkey Campus Implementation | Intellion Tech — How It Works",
   description:
     "End-to-end laboratory deployment, certified engineers, and frictionless timetable integration for schools.",
 };

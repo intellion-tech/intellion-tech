@@ -20,7 +20,7 @@ export default function ValuePillarsBento() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 sm:pb-10 border-b border-white/[0.08]">
           <div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
-              Why Schools Partner With <span className="text-lime-400">Ilm Tech</span>
+              Why Schools Partner With <span className="text-lime-400">Intellion Tech</span>
             </h2>
           </div>
           <p className="text-zinc-400 text-xs sm:text-sm max-w-md leading-relaxed">
