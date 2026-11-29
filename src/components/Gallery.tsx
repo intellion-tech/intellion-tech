@@ -92,10 +92,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "campus-faculty-mentorship",
     src: "/images/gallery/campus-faculty-mentorship.jpg",
-    alt: "Campus faculty mentorship and student reviewing live embedded system prototypes",
-    title: "Faculty Mentorship",
-    category: "Campus Workshops",
-    caption: "Faculty evaluating student project execution, wiring neatness, and algorithmic reliability.",
+    alt: "Campus workshop demonstration and student robotics showcase",
+    title: "",
+    category: "",
+    caption: "",
     aspectClass: "lg:col-span-2 lg:row-span-1 min-h-[200px] lg:min-h-[220px]",
   },
   {
@@ -222,17 +222,24 @@ export default function Gallery() {
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 priority={idx === 0}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-5">
-                <span className="text-[10px] uppercase font-mono tracking-wider text-lime-400 font-semibold mb-1">
-                  {item.category}
-                </span>
-                <h3 className="text-white font-bold text-base tracking-tight leading-snug mb-1">
-                  {item.title}
-                </h3>
-                <p className="text-zinc-300 text-xs line-clamp-2 leading-relaxed">
-                  {item.caption}
-                </p>
-              </div>
+              {/* Mobile Card Overlay */}
+              {item.title ? (
+                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-5">
+                  {item.category && (
+                    <span className="text-[10px] uppercase font-mono tracking-wider text-lime-400 font-semibold mb-1">
+                      {item.category}
+                    </span>
+                  )}
+                  <h3 className="text-white font-bold text-base tracking-tight leading-snug mb-1">
+                    {item.title}
+                  </h3>
+                  {item.caption && (
+                    <p className="text-zinc-300 text-xs line-clamp-2 leading-relaxed">
+                      {item.caption}
+                    </p>
+                  )}
+                </div>
+              ) : null}
             </div>
           ))}
         </div>
@@ -261,19 +268,25 @@ export default function Gallery() {
               />
 
               {/* Tactile Hover Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 sm:p-6 pointer-events-none">
-                <div className="transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                  <span className="inline-block text-[10px] uppercase font-mono tracking-wider text-lime-400 font-semibold mb-1">
-                    {item.category}
-                  </span>
-                  <h3 className="text-white font-bold text-base sm:text-lg tracking-tight leading-snug mb-1">
-                    {item.title}
-                  </h3>
-                  <p className="text-zinc-300 text-xs sm:text-sm line-clamp-2 leading-relaxed">
-                    {item.caption}
-                  </p>
+              {item.title ? (
+                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 sm:p-6 pointer-events-none">
+                  <div className="transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                    {item.category && (
+                      <span className="inline-block text-[10px] uppercase font-mono tracking-wider text-lime-400 font-semibold mb-1">
+                        {item.category}
+                      </span>
+                    )}
+                    <h3 className="text-white font-bold text-base sm:text-lg tracking-tight leading-snug mb-1">
+                      {item.title}
+                    </h3>
+                    {item.caption && (
+                      <p className="text-zinc-300 text-xs sm:text-sm line-clamp-2 leading-relaxed">
+                        {item.caption}
+                      </p>
+                    )}
+                  </div>
                 </div>
-              </div>
+              ) : null}
 
               {/* Subtle Expander Cue on Hover */}
               <div className="absolute top-3.5 right-3.5 size-7 rounded-full bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-white">
@@ -301,9 +314,11 @@ export default function Gallery() {
             {/* Top Toolbar */}
             <div className="flex items-center justify-between w-full max-w-6xl mx-auto pb-4 border-b border-white/10 shrink-0">
               <div className="flex items-center gap-3">
-                <span className="font-mono text-xs uppercase tracking-widest text-lime-400 px-2.5 py-1 rounded-md bg-lime-400/10 border border-lime-400/20">
-                  {currentItem.category}
-                </span>
+                {currentItem.category ? (
+                  <span className="font-mono text-xs uppercase tracking-widest text-lime-400 px-2.5 py-1 rounded-md bg-lime-400/10 border border-lime-400/20">
+                    {currentItem.category}
+                  </span>
+                ) : null}
                 <span className="font-mono text-xs text-zinc-400">
                   {String(lightboxIndex + 1).padStart(2, "0")} /{" "}
                   {String(GALLERY_ITEMS.length).padStart(2, "0")}
@@ -362,19 +377,25 @@ export default function Gallery() {
             </div>
 
             {/* Bottom Caption Bar */}
-            <div className="w-full max-w-6xl mx-auto pt-3 border-t border-white/10 shrink-0 text-center sm:text-left flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              <div>
-                <h3 className="text-white font-bold text-base sm:text-lg tracking-tight">
-                  {currentItem.title}
-                </h3>
-                <p className="text-zinc-400 text-xs sm:text-sm mt-0.5">
-                  {currentItem.caption}
-                </p>
+            {currentItem.title || currentItem.caption ? (
+              <div className="w-full max-w-6xl mx-auto pt-3 border-t border-white/10 shrink-0 text-center sm:text-left flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  {currentItem.title && (
+                    <h3 className="text-white font-bold text-base sm:text-lg tracking-tight">
+                      {currentItem.title}
+                    </h3>
+                  )}
+                  {currentItem.caption && (
+                    <p className="text-zinc-400 text-xs sm:text-sm mt-0.5">
+                      {currentItem.caption}
+                    </p>
+                  )}
+                </div>
+                <span className="text-[11px] font-mono text-zinc-500 hidden sm:inline">
+                  ESC to close • Arrows to navigate
+                </span>
               </div>
-              <span className="text-[11px] font-mono text-zinc-500 hidden sm:inline">
-                ESC to close • Arrows to navigate
-              </span>
-            </div>
+            ) : null}
           </div>,
           document.body
         )}
