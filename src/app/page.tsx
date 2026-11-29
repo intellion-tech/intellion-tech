@@ -2,6 +2,7 @@ import Preloader from "@/components/Preloader";
 import Hero from "@/components/Hero";
 import ValuePillarsBento from "@/components/ValuePillarsBento";
 import ProgramsPreviewGrid from "@/components/ProgramsPreviewGrid";
+import Gallery from "@/components/Gallery";
 import HomePartnersAndCta from "@/components/HomePartnersAndCta";
 
 export default function Home() {
@@ -28,7 +29,10 @@ export default function Home() {
         {/* 3. Compact 4-Card Flagship Programs Preview Grid */}
         <ProgramsPreviewGrid />
 
-        {/* 4. Strategic Partners Strip & Clean Bottom Banner CTA */}
+        {/* 4. Asymmetric Editorial Gallery Showcase */}
+        <Gallery />
+
+        {/* 5. Strategic Partners Strip & Clean Bottom Banner CTA */}
         <HomePartnersAndCta />
       </div>
     </div>
