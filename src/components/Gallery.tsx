@@ -19,9 +19,6 @@ export interface GalleryItem {
   id: string;
   src: string;
   alt: string;
-  title: string;
-  category: string;
-  caption: string;
   aspectClass: string;
 }
 
@@ -30,81 +27,54 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: "smart-campus-demo-bench",
     src: "/images/gallery/smart-campus-demo-bench.jpg",
     alt: "Intellion Tech hardware demonstration table featuring smart traffic lights and RFID security systems",
-    title: "Turnkey Campus Demo Bench",
-    category: "Campus Workshops",
-    caption: "Active demonstration bench featuring smart city traffic control and RFID security access prototypes.",
     aspectClass: "lg:col-span-2 lg:row-span-2 min-h-[320px] md:min-h-[360px] lg:min-h-[460px]",
   },
   {
     id: "rfid-circuit-top-down",
     src: "/images/gallery/rfid-circuit-top-down.jpg",
     alt: "Top-down view of breadboard circuitry, RC522 RFID scanner, Arduino Uno, servo, and buzzer wiring",
-    title: "RFID Circuit Architecture",
-    category: "Robotics & Hardware",
-    caption: "Top-down view of Arduino Uno, RC522 RFID reader, servo motor gate, and power circuitry.",
     aspectClass: "lg:col-span-1 lg:row-span-2 min-h-[320px] md:min-h-[360px] lg:min-h-[460px]",
   },
   {
     id: "smart-traffic-light-crosswalk",
     src: "/images/gallery/smart-traffic-light-crosswalk.jpg",
     alt: "Smart Traffic Light and Pedestrian Crosswalk system with 7-segment timer and LED sequencing",
-    title: "Smart Traffic Control System",
-    category: "Computer Vision & AI",
-    caption: "Pedestrian crosswalk logic with 4-digit 7-segment countdown timer and automated LED sequence.",
     aspectClass: "lg:col-span-1 lg:row-span-1 min-h-[200px] lg:min-h-[220px]",
   },
   {
     id: "rfid-access-door-system",
     src: "/images/gallery/rfid-access-door-system.jpg",
     alt: "RFID Smart Security Door system with RC522 module, authentication keyfob, and motorized barrier",
-    title: "RFID Smart Security Gate",
-    category: "Robotics & Hardware",
-    caption: "Card authentication prototype with servo-actuated gate barrier, status LEDs, and alert buzzer.",
     aspectClass: "lg:col-span-1 lg:row-span-1 min-h-[200px] lg:min-h-[220px]",
   },
   {
     id: "student-hardware-inventor",
     src: "/images/gallery/student-hardware-inventor.jpg",
     alt: "Student showcasing completed embedded systems and traffic control projects at school exhibition",
-    title: "Student Inventor Showcase",
-    category: "Campus Workshops",
-    caption: "Student presenting functional smart city infrastructure and automated security prototypes.",
     aspectClass: "lg:col-span-1 lg:row-span-1 min-h-[200px] lg:min-h-[220px]",
   },
   {
     id: "school-leadership-collaboration",
     src: "/images/gallery/school-leadership-collaboration.jpg",
     alt: "School leadership and student collaboration with Allied Schools curriculum partnership",
-    title: "Institutional Partnership",
-    category: "Campus Workshops",
-    caption: "School leadership collaboration aligning modular robotics curricula with institutional term schedules.",
     aspectClass: "lg:col-span-2 lg:row-span-1 min-h-[200px] lg:min-h-[220px]",
   },
   {
     id: "student-stem-showcase",
     src: "/images/gallery/student-stem-showcase.jpg",
     alt: "Student presenting smart security door and traffic light projects",
-    title: "Hands-On Engineering",
-    category: "Campus Workshops",
-    caption: "Student engineer explaining hardware logic, circuit loops, and sensor triggers during campus demo.",
     aspectClass: "lg:col-span-1 lg:row-span-1 min-h-[200px] lg:min-h-[220px]",
   },
   {
     id: "campus-faculty-mentorship",
     src: "/images/gallery/campus-faculty-mentorship.jpg",
     alt: "Campus workshop demonstration and student robotics showcase",
-    title: "",
-    category: "",
-    caption: "",
     aspectClass: "lg:col-span-2 lg:row-span-1 min-h-[200px] lg:min-h-[220px]",
   },
   {
     id: "student-embedded-builder",
     src: "/images/gallery/student-embedded-builder.jpg",
     alt: "Student builder standing with assembled microcontroller prototypes",
-    title: "Embedded Systems Builder",
-    category: "Robotics & Hardware",
-    caption: "Young engineering student with completed interactive hardware and embedded automation systems.",
     aspectClass: "lg:col-span-2 lg:row-span-1 min-h-[200px] lg:min-h-[220px]",
   },
 ];
@@ -222,24 +192,10 @@ export default function Gallery() {
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 priority={idx === 0}
               />
-              {/* Mobile Card Overlay */}
-              {item.title ? (
-                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-5">
-                  {item.category && (
-                    <span className="text-[10px] uppercase font-mono tracking-wider text-lime-400 font-semibold mb-1">
-                      {item.category}
-                    </span>
-                  )}
-                  <h3 className="text-white font-bold text-base tracking-tight leading-snug mb-1">
-                    {item.title}
-                  </h3>
-                  {item.caption && (
-                    <p className="text-zinc-300 text-xs line-clamp-2 leading-relaxed">
-                      {item.caption}
-                    </p>
-                  )}
-                </div>
-              ) : null}
+              {/* Subtle Expander Cue */}
+              <div className="absolute top-3.5 right-3.5 size-7 rounded-full bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center text-white">
+                <Maximize2 className="size-3.5 text-lime-400" />
+              </div>
             </div>
           ))}
         </div>
@@ -267,27 +223,6 @@ export default function Gallery() {
                 priority={idx === 0}
               />
 
-              {/* Tactile Hover Overlay */}
-              {item.title ? (
-                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 sm:p-6 pointer-events-none">
-                  <div className="transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                    {item.category && (
-                      <span className="inline-block text-[10px] uppercase font-mono tracking-wider text-lime-400 font-semibold mb-1">
-                        {item.category}
-                      </span>
-                    )}
-                    <h3 className="text-white font-bold text-base sm:text-lg tracking-tight leading-snug mb-1">
-                      {item.title}
-                    </h3>
-                    {item.caption && (
-                      <p className="text-zinc-300 text-xs sm:text-sm line-clamp-2 leading-relaxed">
-                        {item.caption}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              ) : null}
-
               {/* Subtle Expander Cue on Hover */}
               <div className="absolute top-3.5 right-3.5 size-7 rounded-full bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-white">
                 <Maximize2 className="size-3.5 text-lime-400" />
@@ -305,7 +240,7 @@ export default function Gallery() {
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={`${currentItem.title} full image viewer`}
+            aria-label={`${currentItem.alt} full image viewer`}
             className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-6 md:p-8 animate-in fade-in duration-200"
             onClick={(e) => {
               if (e.target === e.currentTarget) handleClose();
@@ -313,17 +248,10 @@ export default function Gallery() {
           >
             {/* Top Toolbar */}
             <div className="flex items-center justify-between w-full max-w-6xl mx-auto pb-4 border-b border-white/10 shrink-0">
-              <div className="flex items-center gap-3">
-                {currentItem.category ? (
-                  <span className="font-mono text-xs uppercase tracking-widest text-lime-400 px-2.5 py-1 rounded-md bg-lime-400/10 border border-lime-400/20">
-                    {currentItem.category}
-                  </span>
-                ) : null}
-                <span className="font-mono text-xs text-zinc-400">
-                  {String(lightboxIndex + 1).padStart(2, "0")} /{" "}
-                  {String(GALLERY_ITEMS.length).padStart(2, "0")}
-                </span>
-              </div>
+              <span className="font-mono text-xs text-zinc-400">
+                {String(lightboxIndex + 1).padStart(2, "0")} /{" "}
+                {String(GALLERY_ITEMS.length).padStart(2, "0")}
+              </span>
 
               <button
                 type="button"
@@ -351,7 +279,7 @@ export default function Gallery() {
               </button>
 
               {/* High-Res Image Display */}
-              <div className="relative w-full h-full max-h-[70vh] flex items-center justify-center">
+              <div className="relative w-full h-full max-h-[75vh] flex items-center justify-center">
                 <Image
                   src={currentItem.src}
                   alt={currentItem.alt}
@@ -376,26 +304,12 @@ export default function Gallery() {
               </button>
             </div>
 
-            {/* Bottom Caption Bar */}
-            {currentItem.title || currentItem.caption ? (
-              <div className="w-full max-w-6xl mx-auto pt-3 border-t border-white/10 shrink-0 text-center sm:text-left flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                <div>
-                  {currentItem.title && (
-                    <h3 className="text-white font-bold text-base sm:text-lg tracking-tight">
-                      {currentItem.title}
-                    </h3>
-                  )}
-                  {currentItem.caption && (
-                    <p className="text-zinc-400 text-xs sm:text-sm mt-0.5">
-                      {currentItem.caption}
-                    </p>
-                  )}
-                </div>
-                <span className="text-[11px] font-mono text-zinc-500 hidden sm:inline">
-                  ESC to close • Arrows to navigate
-                </span>
-              </div>
-            ) : null}
+            {/* Bottom Footer Hint */}
+            <div className="w-full max-w-6xl mx-auto pt-3 border-t border-white/10 shrink-0 text-center">
+              <span className="text-[11px] font-mono text-zinc-500">
+                ESC to close • Arrows or swipe to navigate
+              </span>
+            </div>
           </div>,
           document.body
         )}
