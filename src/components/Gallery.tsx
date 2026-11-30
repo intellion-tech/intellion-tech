@@ -79,7 +79,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
 ];
 
-export default function Gallery() {
+interface GalleryProps {
+  isStandalone?: boolean;
+}
+
+export default function Gallery({ isStandalone = false }: GalleryProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -162,19 +166,26 @@ export default function Gallery() {
   return (
     <section
       ref={containerRef}
-      className="relative z-20 w-full bg-black text-white py-16 sm:py-20 md:py-24 px-4 sm:px-6 md:px-10 border-t border-white/10"
+      className={cn(
+        "relative z-20 w-full bg-black text-white",
+        isStandalone
+          ? "py-0 px-0 border-t-0"
+          : "py-16 sm:py-20 md:py-24 px-4 sm:px-6 md:px-10 border-t border-white/10"
+      )}
       aria-label="Intellion Tech Photo Gallery"
     >
       <div className="max-w-7xl mx-auto flex flex-col gap-8 sm:gap-10">
-        {/* Section Header: Clean title without repetitive uppercase eyebrow pill or filter pills */}
-        <div className="pb-6 sm:pb-8 border-b border-white/[0.08]">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
-            Gallery
-          </h2>
-          <p className="text-zinc-400 text-xs sm:text-sm max-w-lg mt-2 leading-relaxed">
-            Authentic snapshots of hands-on student engineering, sensor prototyping, and edge AI workshops in school campuses.
-          </p>
-        </div>
+        {/* Section Header (rendered only when embedded on home/landing pages) */}
+        {!isStandalone && (
+          <div className="pb-6 sm:pb-8 border-b border-white/[0.08]">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
+              Gallery
+            </h2>
+            <p className="text-zinc-400 text-xs sm:text-sm max-w-lg mt-2 leading-relaxed">
+              Authentic snapshots of hands-on student engineering, sensor prototyping, and edge AI workshops in school campuses.
+            </p>
+          </div>
+        )}
 
         {/* Mobile Swipeable Reel (< md) */}
         <div className="flex md:hidden overflow-x-auto snap-x snap-mandatory gap-3.5 pb-3 -mx-4 px-4 scrollbar-none">

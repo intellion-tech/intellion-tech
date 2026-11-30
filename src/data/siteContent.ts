@@ -53,6 +53,7 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
   { label: "Programs", href: "/programs" },
   { label: "How It Works", href: "/methodology" },
   { label: "Lab Equipment", href: "/lab-hardware" },
+  { label: "Gallery", href: "/gallery" },
 ];
 
 export const CTA_ROUTE: NavigationRoute = {
