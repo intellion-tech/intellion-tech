@@ -3,7 +3,6 @@ import Hero from "@/components/Hero";
 import FeaturedPartnerStrip from "@/components/FeaturedPartnerStrip";
 import ValuePillarsBento from "@/components/ValuePillarsBento";
 import ProgramsPreviewGrid from "@/components/ProgramsPreviewGrid";
-import AboutSection from "@/components/AboutSection";
 import HomePartnersAndCta from "@/components/HomePartnersAndCta";
 
 export default function Home() {
@@ -33,10 +32,7 @@ export default function Home() {
         {/* 4. Compact 4-Card Flagship Programs Preview Grid */}
         <ProgramsPreviewGrid />
 
-        {/* 5. About Us: Mission, Leadership, Advisory & Legal */}
-        <AboutSection />
-
-        {/* 6. Strategic Partners Strip & Clean Bottom Banner CTA */}
+        {/* 5. Strategic Partners Strip & Clean Bottom Banner CTA */}
         <HomePartnersAndCta />
       </div>
     </div>
