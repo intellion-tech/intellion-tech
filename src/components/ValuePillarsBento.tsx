@@ -12,9 +12,17 @@ const PILLAR_BULLETS = [
   ["Slots into 40-minute periods", "No academic calendar disruption"],
 ];
 
-export default function ValuePillarsBento() {
+interface ValuePillarsBentoProps {
+  showTopBorder?: boolean;
+}
+
+export default function ValuePillarsBento({ showTopBorder = true }: ValuePillarsBentoProps) {
   return (
-    <section className="relative z-20 w-full bg-black text-white py-16 sm:py-20 px-4 sm:px-6 md:px-10 border-t border-white/10">
+    <section
+      className={`relative z-20 w-full bg-black text-white py-16 sm:py-20 px-4 sm:px-6 md:px-10 ${
+        showTopBorder ? "border-t border-white/10" : ""
+      }`}
+    >
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 sm:pb-10 border-b border-white/[0.08]">

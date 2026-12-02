@@ -1,7 +1,9 @@
 import Preloader from "@/components/Preloader";
 import Hero from "@/components/Hero";
+import FeaturedPartnerStrip from "@/components/FeaturedPartnerStrip";
 import ValuePillarsBento from "@/components/ValuePillarsBento";
 import ProgramsPreviewGrid from "@/components/ProgramsPreviewGrid";
+import AboutSection from "@/components/AboutSection";
 import HomePartnersAndCta from "@/components/HomePartnersAndCta";
 
 export default function Home() {
@@ -22,13 +24,19 @@ export default function Home() {
         {/* 1. Interactive 3D Canvas Gimbal Hero (Tightened B2B Copy) */}
         <Hero />
 
-        {/* 2. Compact 3-Column Bento Grid: Why Schools Partner With Intellion Tech */}
-        <ValuePillarsBento />
+        {/* 2. Featured Partner Strip (Allied Schools) */}
+        <FeaturedPartnerStrip />
 
-        {/* 3. Compact 4-Card Flagship Programs Preview Grid */}
+        {/* 3. Compact 3-Column Bento Grid: Why Schools Partner With Intellion Tech */}
+        <ValuePillarsBento showTopBorder={false} />
+
+        {/* 4. Compact 4-Card Flagship Programs Preview Grid */}
         <ProgramsPreviewGrid />
 
-        {/* 4. Strategic Partners Strip & Clean Bottom Banner CTA */}
+        {/* 5. About Us: Mission, Leadership, Advisory & Legal */}
+        <AboutSection />
+
+        {/* 6. Strategic Partners Strip & Clean Bottom Banner CTA */}
         <HomePartnersAndCta />
       </div>
     </div>

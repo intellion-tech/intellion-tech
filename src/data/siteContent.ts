@@ -42,18 +42,39 @@ export interface PartnerItem {
   logo: string;
 }
 
+export interface LeadershipMember {
+  id: string;
+  name: string;
+  role: string;
+  bio: string;
+  image: string;
+  initials: string;
+}
+
+export interface GovernanceMember {
+  name: string;
+}
+
+export interface FeaturedPartner {
+  id: string;
+  name: string;
+  label: string;
+  logo: string;
+}
+
 export interface NavigationRoute {
   label: string;
   href: string;
 }
 
-// 1. Five Main Multi-Page Navigation Routes
+// 1. Multi-Page Navigation Routes
 export const NAVIGATION_ROUTES: NavigationRoute[] = [
   { label: "Home", href: "/" },
   { label: "Programs", href: "/programs" },
   { label: "How It Works", href: "/methodology" },
   { label: "Lab Equipment", href: "/lab-hardware" },
   { label: "Gallery", href: "/gallery" },
+  { label: "About", href: "/about" },
 ];
 
 export const CTA_ROUTE: NavigationRoute = {
@@ -259,4 +280,44 @@ export const STRATEGIC_PARTNERS: PartnerItem[] = [
     logo: "/sponsors/pie-technologies.png",
   },
 ];
+
+// 7. About Us: Mission, Core Leadership, Advisor & Legal Team
+export const ABOUT_MISSION =
+  "Intellion Tech brings physical, hands-on AI, robotics, Arduino, and computer vision lab experiences directly to schools and institutions. We equip campuses with industrial microcontrollers, structured curricula, and engineering mentorship so students build working hardware systems inside standard school timetables.";
+
+export const LEADERSHIP_TEAM: LeadershipMember[] = [
+  {
+    id: "muhammad-abdullah",
+    name: "Muhammad Abdullah",
+    role: "CEO & Founder",
+    bio: "Leads institutional partnerships, academic strategy, and turnkey school lab expansion.",
+    image: "/images/team/abdullah.jpg",
+    initials: "MA",
+  },
+  {
+    id: "muhammad-tayyab",
+    name: "Muhammad Tayyab",
+    role: "Director & Co-Founder",
+    bio: "Directs hardware lab engineering, embedded curricula, and campus technical operations.",
+    image: "/images/team/tayyab.jpg",
+    initials: "MT",
+  },
+];
+
+export const ADVISOR_TEAM: GovernanceMember[] = [
+  { name: "Adv. Bilal Gondal" },
+];
+
+export const LEGAL_TEAM: GovernanceMember[] = [
+  { name: "Adv. Huzaifa" },
+  { name: "Adv. Zain Gondal" },
+];
+
+// 8. Featured Partner Strip (Homepage)
+export const FEATURED_PARTNER: FeaturedPartner = {
+  id: "allied-schools",
+  name: "Allied Schools",
+  label: "Official Training Partner",
+  logo: "/images/partners/allied-schools.png",
+};
 

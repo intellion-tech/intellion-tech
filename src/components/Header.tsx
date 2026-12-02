@@ -110,7 +110,7 @@ export default function Header() {
             </Link>
 
             {/* Desktop Navigation Links & CTA */}
-            <div className="hidden items-center gap-1 lg:gap-2 md:flex">
+            <div className="hidden items-center gap-0.5 xl:gap-1.5 lg:flex">
               {NAVIGATION_ROUTES.map((route) => {
                 const active = isRouteActive(route.href);
                 return (
@@ -125,9 +125,9 @@ export default function Header() {
                       }
                     }}
                     className={cn(
-                      "relative text-sm font-sans font-medium tracking-normal px-3.5 py-2 rounded-full transition-colors cursor-pointer",
+                      "relative whitespace-nowrap text-xs xl:text-sm font-sans font-medium tracking-normal px-2.5 xl:px-3.5 py-2 rounded-full transition-colors cursor-pointer",
                       active
-                        ? "text-lime-400 font-semibold after:absolute after:bottom-0.5 after:left-3.5 after:right-3.5 after:h-[2px] after:bg-lime-400 after:rounded-full after:shadow-[0_0_8px_rgba(163,230,53,0.8)]"
+                        ? "text-lime-400 font-semibold after:absolute after:bottom-0.5 after:left-2.5 xl:after:left-3.5 after:right-2.5 xl:after:right-3.5 after:h-[2px] after:bg-lime-400 after:rounded-full after:shadow-[0_0_8px_rgba(163,230,53,0.8)]"
                         : "text-zinc-300 hover:text-white hover:bg-white/5",
                     )}
                   >
@@ -139,14 +139,14 @@ export default function Header() {
               <Button
                 size="sm"
                 asChild
-                className="ml-3 bg-lime-400 text-black hover:bg-lime-300 font-sans text-xs sm:text-sm font-bold uppercase tracking-wider px-5 py-2.5 rounded-full shadow-[0_0_18px_rgba(163,230,53,0.35)] hover:shadow-[0_0_24px_rgba(163,230,53,0.55)] transition-all cursor-pointer"
+                className="ml-2 xl:ml-3 whitespace-nowrap bg-lime-400 text-black hover:bg-lime-300 font-sans text-xs xl:text-sm font-bold uppercase tracking-wider px-4 xl:px-5 py-2.5 rounded-full shadow-[0_0_18px_rgba(163,230,53,0.35)] hover:shadow-[0_0_24px_rgba(163,230,53,0.55)] transition-all cursor-pointer"
               >
                 <Link href={CTA_ROUTE.href}>{CTA_ROUTE.label}</Link>
               </Button>
             </div>
 
-            {/* Mobile Actions: Responsive Partner CTA + Hamburger Menu */}
-            <div className="flex items-center gap-2 md:hidden">
+            {/* Mobile & Tablet Actions: Responsive Partner CTA + Hamburger Menu */}
+            <div className="flex items-center gap-2 lg:hidden">
               <Link
                 href={CTA_ROUTE.href}
                 onClick={() => setOpen(false)}
@@ -174,7 +174,7 @@ export default function Header() {
       {mounted &&
         open &&
         createPortal(
-          <div className="fixed inset-0 z-[9999] bg-black/98 backdrop-blur-2xl flex flex-col justify-between p-6 overflow-y-auto md:hidden">
+          <div className="fixed inset-0 z-[9999] bg-black/98 backdrop-blur-2xl flex flex-col justify-between p-6 overflow-y-auto lg:hidden">
             {/* Top Row with Logo & Close Button */}
             <div className="flex items-center justify-between pb-6 border-b border-white/10">
               <Link
