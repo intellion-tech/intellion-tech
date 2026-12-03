@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { VALUE_PILLARS } from "@/data/siteContent";
 import { GraduationCap, Cpu, Clock, Check } from "lucide-react";

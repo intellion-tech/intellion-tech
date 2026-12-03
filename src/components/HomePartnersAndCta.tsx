@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -74,9 +72,9 @@ export default function HomePartnersAndCta() {
           </div>
 
           <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-3">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-3">
               Ready to Deploy Real <span className="text-lime-400">AI &amp; Robotics</span> on Campus?
-            </h3>
+            </h2>
 
             <p className="text-zinc-400 text-xs sm:text-sm md:text-base leading-relaxed mb-8 max-w-xl">
               We provide equipment, certified instructors, and curriculum. Schedule a private demonstration for your board.

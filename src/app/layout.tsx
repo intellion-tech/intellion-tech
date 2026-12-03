@@ -4,6 +4,7 @@ import "./globals.css";
 import ScrollRestoration from "@/components/ScrollRestoration";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { SITE_URL } from "@/data/siteContent";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
@@ -25,10 +26,18 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const SITE_TITLE =
+  "Intellion Tech — Turnkey AI, Robotics & Data Science Labs for Schools";
+const SITE_DESCRIPTION =
+  "Turnkey B2B STEM infrastructure, lab engineering, and world-class curricula partnering with K-12 and high schools to cultivate the next generation of deep-tech leaders.";
+
 export const metadata: Metadata = {
-  title: "Intellion Tech — Turnkey AI, Robotics & Data Science Labs for Schools",
-  description:
-    "Turnkey B2B STEM infrastructure, lab engineering, and world-class curricula partnering with K-12 and high schools to cultivate the next generation of deep-tech leaders.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: "%s",
+  },
+  description: SITE_DESCRIPTION,
   keywords: [
     "EdTech B2B",
     "School Robotics Lab",
@@ -42,6 +51,28 @@ export const metadata: Metadata = {
     icon: "/icon.png",
     apple: "/icon.png",
   },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "Intellion Tech",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/intellion-logo.png",
+        width: 1410,
+        height: 418,
+        alt: "Intellion Tech — Turnkey AI & Robotics Labs for Schools",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/intellion-logo.png"],
+  },
 };
 
 export default function RootLayout({
@@ -54,13 +85,6 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased scrollbar-none overflow-x-clip max-w-full`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `if('scrollRestoration' in history){history.scrollRestoration='manual';}window.scrollTo(0,0);`,
-          }}
-        />
-      </head>
       <body className="min-h-full flex flex-col bg-black text-white antialiased selection:bg-lime-300 selection:text-lime-900 scrollbar-none overflow-x-clip max-w-full w-full">
         <ScrollRestoration />
         <Header />

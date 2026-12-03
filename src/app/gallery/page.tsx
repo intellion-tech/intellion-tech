@@ -38,9 +38,9 @@ export default function GalleryPage() {
           </div>
 
           <div className="relative z-10 max-w-xl mx-auto flex flex-col items-center">
-            <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
+            <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">
               Equip Your School With a Turnkey AI Lab
-            </h3>
+            </h2>
             <p className="text-zinc-400 text-xs sm:text-sm mb-6 leading-relaxed">
               We provide all equipment, curriculum, and operational engineering faculty for your campus.
             </p>

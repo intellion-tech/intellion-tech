@@ -5,7 +5,6 @@ import Image from "next/image";
 import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { ChevronLeft, ChevronRight, X, Maximize2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +12,14 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const emptySubscribe = () => () => {};
+const subscribeViewport = (callback: () => void) => {
+  const mq = window.matchMedia("(min-width: 768px)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+};
+
+const getViewportSnapshot = (): "mobile" | "desktop" =>
+  window.matchMedia("(min-width: 768px)").matches ? "desktop" : "mobile";
 
 export interface GalleryItem {
   id: string;
@@ -85,17 +91,33 @@ interface GalleryProps {
 
 export default function Gallery({ isStandalone = false }: GalleryProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const triggerButtonRef = useRef<HTMLButtonElement | null>(null);
+  const hasAnimatedRef = useRef(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const isMounted = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
+  const viewport = useSyncExternalStore<"mobile" | "desktop" | null>(
+    subscribeViewport,
+    getViewportSnapshot,
+    () => null
   );
+  const isMounted = viewport !== null;
 
-  // GSAP ScrollTrigger Entrance Animation with useGSAP
-  useGSAP(
-    () => {
+  // GSAP ScrollTrigger Entrance Animation scoped via gsap.context() on active cards only
+  useEffect(() => {
+    if (viewport === null) return;
+    const container = containerRef.current;
+    if (!container) return;
+
+    if (
+      hasAnimatedRef.current ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>(".gallery-card");
       if (!cards.length) return;
 
@@ -111,44 +133,110 @@ export default function Gallery({ isStandalone = false }: GalleryProps) {
           duration: 0.8,
           stagger: 0.08,
           ease: "power3.out",
+          clearProps: "transform",
+          onComplete: () => {
+            hasAnimatedRef.current = true;
+          },
           scrollTrigger: {
-            trigger: containerRef.current,
+            trigger: container,
             start: "top 82%",
+            once: true,
             toggleActions: "play none none none",
           },
         }
       );
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, [viewport]);
+
+  // Lightbox open/close & navigation handlers
+  const openLightbox = useCallback(
+    (idx: number, triggerEl: HTMLButtonElement) => {
+      triggerButtonRef.current = triggerEl;
+      setLightboxIndex(idx);
     },
-    { scope: containerRef }
+    []
   );
 
-  // Lightbox navigation handlers
   const handlePrev = useCallback(() => {
-    if (lightboxIndex === null) return;
     setLightboxIndex((prev) =>
       prev === null ? null : (prev - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
     );
-  }, [lightboxIndex]);
+  }, []);
 
   const handleNext = useCallback(() => {
-    if (lightboxIndex === null) return;
     setLightboxIndex((prev) =>
       prev === null ? null : (prev + 1) % GALLERY_ITEMS.length
     );
-  }, [lightboxIndex]);
+  }, []);
 
   const handleClose = useCallback(() => {
     setLightboxIndex(null);
   }, []);
 
-  // Keyboard navigation & body scroll locking for Lightbox Modal
+  const isLightboxOpen = lightboxIndex !== null;
+
+  // Move focus into Lightbox on open and restore focus to triggering button on close
   useEffect(() => {
-    if (lightboxIndex === null) return;
+    if (!isLightboxOpen) return;
+
+    const triggerEl = triggerButtonRef.current;
+    const rafId = requestAnimationFrame(() => {
+      closeButtonRef.current?.focus();
+    });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (triggerEl && triggerEl.isConnected) {
+        triggerEl.focus();
+      }
+    };
+  }, [isLightboxOpen]);
+
+  // Keyboard navigation, focus trap & body scroll locking for Lightbox Modal
+  useEffect(() => {
+    if (!isLightboxOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") handleClose();
-      if (e.key === "ArrowLeft") handlePrev();
-      if (e.key === "ArrowRight") handleNext();
+      if (e.key === "Escape") {
+        e.preventDefault();
+        handleClose();
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        handlePrev();
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        handleNext();
+        return;
+      }
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (e.shiftKey) {
+          if (!active || active === first || !dialogRef.current.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (!active || active === last || !dialogRef.current.contains(active)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
     };
 
     const prevOverflow = document.body.style.overflow;
@@ -159,7 +247,7 @@ export default function Gallery({ isStandalone = false }: GalleryProps) {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [lightboxIndex, handleClose, handlePrev, handleNext]);
+  }, [isLightboxOpen, handleClose, handlePrev, handleNext]);
 
   const currentItem = lightboxIndex !== null ? GALLERY_ITEMS[lightboxIndex] : null;
 
@@ -188,59 +276,75 @@ export default function Gallery({ isStandalone = false }: GalleryProps) {
         )}
 
         {/* Mobile Swipeable Reel (< md) */}
-        <div className="flex md:hidden overflow-x-auto snap-x snap-mandatory gap-3.5 pb-3 -mx-4 px-4 scrollbar-none">
-          {GALLERY_ITEMS.map((item, idx) => (
-            <div
-              key={item.id}
-              onClick={() => setLightboxIndex(idx)}
-              className="gallery-card group relative w-[82vw] sm:w-[360px] shrink-0 snap-center h-[380px] overflow-hidden rounded-2xl bg-zinc-950/80 border border-white/[0.08] active:border-lime-400/50 cursor-pointer shadow-lg shadow-black/60"
-            >
-              <Image
-                src={item.src}
-                alt={item.alt}
-                fill
-                sizes="(max-width: 768px) 85vw, 400px"
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                priority={idx === 0}
-              />
-              {/* Subtle Expander Cue */}
-              <div className="absolute top-3.5 right-3.5 size-7 rounded-full bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center text-white">
-                <Maximize2 className="size-3.5 text-lime-400" />
-              </div>
+        {viewport !== "desktop" && (
+          <>
+            <div className="flex md:hidden overflow-x-auto snap-x snap-mandatory gap-3.5 pb-3 -mx-4 px-4 scrollbar-none">
+              {GALLERY_ITEMS.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={(e) => openLightbox(idx, e.currentTarget)}
+                  aria-label={`View full image: ${item.alt}`}
+                  className="gallery-card group relative w-[82vw] sm:w-[360px] shrink-0 snap-center h-[380px] overflow-hidden rounded-2xl bg-zinc-950/80 border border-white/[0.08] active:border-lime-400/50 cursor-pointer shadow-lg shadow-black/60 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                >
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 768px) 85vw, 400px"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    priority={viewport === "mobile" && idx === 0}
+                  />
+                  {/* Subtle Expander Cue */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-3.5 right-3.5 size-7 rounded-full bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center text-white"
+                  >
+                    <Maximize2 className="size-3.5 text-lime-400" />
+                  </span>
+                </button>
+              ))}
             </div>
-          ))}
-        </div>
-        <div className="flex md:hidden items-center justify-center gap-1.5 text-zinc-500 text-xs font-mono">
-          <span>← Swipe to explore gallery →</span>
-        </div>
+            <div className="flex md:hidden items-center justify-center gap-1.5 text-zinc-400 text-xs font-mono">
+              <span>← Swipe to explore gallery →</span>
+            </div>
+          </>
+        )}
 
         {/* Tablet & Desktop Asymmetric Editorial Bento Showcase (md: and up) */}
-        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 auto-rows-[220px] gap-4 sm:gap-5">
-          {GALLERY_ITEMS.map((item, idx) => (
-            <div
-              key={item.id}
-              onClick={() => setLightboxIndex(idx)}
-              className={cn(
-                "gallery-card group relative overflow-hidden rounded-2xl bg-zinc-950/80 border border-white/[0.08] hover:border-lime-400/40 transition-colors duration-300 cursor-pointer shadow-lg shadow-black/40",
-                item.aspectClass
-              )}
-            >
-              <Image
-                src={item.src}
-                alt={item.alt}
-                fill
-                sizes="(max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                priority={idx === 0}
-              />
+        {viewport !== "mobile" && (
+          <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 auto-rows-[220px] gap-4 sm:gap-5">
+            {GALLERY_ITEMS.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={(e) => openLightbox(idx, e.currentTarget)}
+                aria-label={`View full image: ${item.alt}`}
+                className={cn(
+                  "gallery-card group relative overflow-hidden rounded-2xl bg-zinc-950/80 border border-white/[0.08] hover:border-lime-400/40 transition-colors duration-300 cursor-pointer shadow-lg shadow-black/40 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black",
+                  item.aspectClass
+                )}
+              >
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  priority={idx === 0}
+                />
 
-              {/* Subtle Expander Cue on Hover */}
-              <div className="absolute top-3.5 right-3.5 size-7 rounded-full bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-white">
-                <Maximize2 className="size-3.5 text-lime-400" />
-              </div>
-            </div>
-          ))}
-        </div>
+                {/* Subtle Expander Cue on Hover */}
+                <span
+                  aria-hidden="true"
+                  className="absolute top-3.5 right-3.5 size-7 rounded-full bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 text-white"
+                >
+                  <Maximize2 className="size-3.5 text-lime-400" />
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Full-Screen Lightbox Modal via Portal */}
@@ -249,6 +353,7 @@ export default function Gallery({ isStandalone = false }: GalleryProps) {
         currentItem &&
         createPortal(
           <div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label={`${currentItem.alt} full image viewer`}
@@ -265,9 +370,10 @@ export default function Gallery({ isStandalone = false }: GalleryProps) {
               </span>
 
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={handleClose}
-                className="size-10 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 text-white flex items-center justify-center transition-all cursor-pointer"
+                className="size-10 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 text-white flex items-center justify-center transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400"
                 aria-label="Close lightbox"
               >
                 <X className="size-5" />
@@ -283,7 +389,7 @@ export default function Gallery({ isStandalone = false }: GalleryProps) {
                   e.stopPropagation();
                   handlePrev();
                 }}
-                className="absolute left-2 sm:left-4 z-10 size-11 sm:size-12 rounded-full border border-white/15 bg-black/70 hover:bg-black/90 backdrop-blur-md text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer shadow-lg"
+                className="absolute left-2 sm:left-4 z-10 size-11 sm:size-12 rounded-full border border-white/15 bg-black/70 hover:bg-black/90 backdrop-blur-md text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400"
                 aria-label="Previous image"
               >
                 <ChevronLeft className="size-6 text-white" />
@@ -308,7 +414,7 @@ export default function Gallery({ isStandalone = false }: GalleryProps) {
                   e.stopPropagation();
                   handleNext();
                 }}
-                className="absolute right-2 sm:right-4 z-10 size-11 sm:size-12 rounded-full border border-white/15 bg-black/70 hover:bg-black/90 backdrop-blur-md text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer shadow-lg"
+                className="absolute right-2 sm:right-4 z-10 size-11 sm:size-12 rounded-full border border-white/15 bg-black/70 hover:bg-black/90 backdrop-blur-md text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400"
                 aria-label="Next image"
               >
                 <ChevronRight className="size-6 text-white" />
@@ -317,7 +423,7 @@ export default function Gallery({ isStandalone = false }: GalleryProps) {
 
             {/* Bottom Footer Hint */}
             <div className="w-full max-w-6xl mx-auto pt-3 border-t border-white/10 shrink-0 text-center">
-              <span className="text-[11px] font-mono text-zinc-500">
+              <span className="text-[11px] font-mono text-zinc-400">
                 ESC to close • Arrows or swipe to navigate
               </span>
             </div>

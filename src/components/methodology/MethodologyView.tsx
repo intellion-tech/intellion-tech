@@ -129,7 +129,7 @@ export default function MethodologyView() {
 
                   <div className="pt-3 border-t border-white/[0.08] text-[11px] font-mono text-lime-400 flex items-center justify-between">
                     <span>Stage {stage.step} Deliverable</span>
-                    <span className="text-zinc-500">Working Build</span>
+                    <span className="text-zinc-400">Working Build</span>
                   </div>
                 </div>
               );
@@ -201,14 +201,18 @@ export default function MethodologyView() {
                 className="rounded-2xl bg-zinc-950/80 border border-white/[0.08] overflow-hidden transition-all"
               >
                 <button
+                  id={`faq-trigger-${idx}`}
                   type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${idx}`}
                   onClick={() => toggleFaq(idx)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-white/5 transition-colors cursor-pointer"
+                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-white/5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-inset"
                 >
                   <span className="text-sm sm:text-base font-bold text-white">
                     {faq.question}
                   </span>
                   <ChevronDown
+                    aria-hidden="true"
                     className={`size-4 text-lime-400 shrink-0 transition-transform duration-200 ${
                       isOpen ? "rotate-180" : ""
                     }`}
@@ -216,7 +220,12 @@ export default function MethodologyView() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3">
+                  <div
+                    id={`faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`faq-trigger-${idx}`}
+                    className="px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3"
+                  >
                     {faq.answer}
                   </div>
                 )}
@@ -229,9 +238,9 @@ export default function MethodologyView() {
       {/* Bottom CTA Banner */}
       <div className="rounded-3xl bg-zinc-900/90 border border-lime-400/30 shadow-[0_0_30px_rgba(163,230,53,0.08)] p-8 sm:p-12 text-center relative overflow-hidden">
         <div className="relative z-10 max-w-xl mx-auto flex flex-col items-center">
-          <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
+          <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">
             Schedule an On-Campus Walkthrough
-          </h3>
+          </h2>
           <p className="text-zinc-400 text-xs sm:text-sm mb-6 leading-relaxed">
             We inspect your available room space and build a tailored timetable proposal.
           </p>

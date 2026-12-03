@@ -70,16 +70,16 @@ export default function Footer() {
 
           {/* Quick Page Links */}
           <div className="md:col-span-3 flex flex-col gap-3">
-            <h3 className="text-xs font-mono uppercase tracking-widest text-lime-400">
+            <h2 className="text-xs font-mono uppercase tracking-widest text-lime-400">
               Navigation
-            </h3>
+            </h2>
             <ul className="flex flex-col gap-2.5 text-sm">
               {NAVIGATION_ROUTES.map((route) => (
                 <li key={route.href}>
                   <Link
                     href={route.href}
                     onClick={route.href === "/" ? handleHomeClick : undefined}
-                    className="text-zinc-400 hover:text-white hover:text-lime-400 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                    className="text-zinc-400 hover:text-lime-400 transition-colors inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>{route.label}</span>
                   </Link>
@@ -88,7 +88,7 @@ export default function Footer() {
               <li>
                 <Link
                   href={CTA_ROUTE.href}
-                  className="text-zinc-400 hover:text-white hover:text-lime-400 transition-colors inline-flex items-center gap-1"
+                  className="text-zinc-400 hover:text-lime-400 transition-colors inline-flex items-center gap-1"
                 >
                   <span>{CTA_ROUTE.label}</span>
                 </Link>
@@ -98,9 +98,9 @@ export default function Footer() {
 
           {/* Strategic Partners */}
           <div className="md:col-span-4 flex flex-col gap-3">
-            <h3 className="text-xs font-mono uppercase tracking-widest text-lime-400">
+            <h2 className="text-xs font-mono uppercase tracking-widest text-lime-400">
               Strategic Partners
-            </h3>
+            </h2>
             <div className="flex flex-col gap-3">
               {STRATEGIC_PARTNERS.map((partner) => (
                 <a
@@ -114,11 +114,11 @@ export default function Footer() {
                     <span className="font-semibold text-white group-hover:text-lime-400 transition-colors">
                       {partner.name}
                     </span>
-                    <ArrowUpRight className="size-3 text-zinc-500 group-hover:text-lime-400 transition-colors" />
+                    <ArrowUpRight className="size-3 text-zinc-400 group-hover:text-lime-400 transition-colors" />
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                  <div className="flex items-center justify-between text-[11px] text-zinc-400">
                     <span>{partner.role}</span>
-                    <span className="font-mono text-zinc-400">{partner.displayUrl}</span>
+                    <span className="font-mono text-zinc-300">{partner.displayUrl}</span>
                   </div>
                 </a>
               ))}
@@ -127,7 +127,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar: Copyright & Back to Top */}
-        <div className="flex flex-col sm:flex-row items-center justify-between pt-8 text-xs text-zinc-500 font-sans gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between pt-8 text-xs text-zinc-400 font-sans gap-4">
           <p>© 2026 Intellion Tech. All rights reserved.</p>
           <button
             type="button"

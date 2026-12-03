@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import { FLAGSHIP_PROGRAMS } from "@/data/siteContent";
@@ -31,7 +29,7 @@ export default function ProgramsPreviewGrid() {
             return (
               <Link
                 key={prog.id}
-                href="/programs"
+                href={`/programs?program=${prog.id}`}
                 className="group relative rounded-2xl bg-zinc-950/80 border border-white/[0.08] transition-colors duration-300 hover:border-lime-400/40 p-5 sm:p-6 flex flex-col justify-between cursor-pointer"
               >
                 {/* Subtle Hover Glow */}

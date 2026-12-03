@@ -1,13 +1,44 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, FileText } from "lucide-react";
+import { PRELOADER_SESSION_KEY } from "@/components/Preloader";
+
+const emptySubscribe = () => () => {};
+
+const subscribeReducedMotion = (callback: () => void) => {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+};
+
+const getReducedMotionSnapshot = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const getPreloaderSeenSnapshot = () => {
+  try {
+    return window.sessionStorage.getItem(PRELOADER_SESSION_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
 
 export default function Hero() {
-  const sectionRef = useRef<HTMLElement | null>(null);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => false,
+  );
+  const preloaderSeen = useSyncExternalStore(
+    emptySubscribe,
+    getPreloaderSeenSnapshot,
+    () => false,
+  );
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -16,40 +47,22 @@ export default function Hero() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
     let isVisible = true;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
 
-    const handleResize = () => {
+    const applyCanvasSize = () => {
       if (!canvas) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    handleResize();
-    window.addEventListener("resize", handleResize);
-
-    // Pause canvas animation when hero is scrolled out of view to preserve mobile battery & GPU
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const wasVisible = isVisible;
-        isVisible = entry.isIntersecting;
-        if (isVisible && !wasVisible) {
-          cancelAnimationFrame(animationFrameId);
-          animationFrameId = requestAnimationFrame(render);
-        }
-      },
-      { threshold: 0.05 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    applyCanvasSize();
 
     // Mouse & Touch tracking for interactive tilt
     let targetRotX = 0.2;
@@ -74,9 +87,6 @@ export default function Hero() {
       }
     };
 
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    window.addEventListener("touchmove", handleTouchMove, { passive: true });
-
     // 3D Particles cloud around the AI core (Dynamic count based on device capability)
     const isMobileDevice = window.innerWidth < 768;
     const PARTICLE_COUNT = isMobileDevice ? 75 : 170;
@@ -97,13 +107,12 @@ export default function Hero() {
 
     let time = 0;
 
-    const render = () => {
-      if (!isVisible) return;
-      time += 0.015;
-
-      // Smooth interpolation towards cursor
-      rotX += (targetRotX - rotX) * 0.05;
-      rotY += (targetRotY - rotY) * 0.05;
+    const drawScene = (animateStep: boolean) => {
+      if (animateStep) {
+        time += 0.015;
+        rotX += (targetRotX - rotX) * 0.05;
+        rotY += (targetRotY - rotY) * 0.05;
+      }
 
       // Base auto-spin
       const currentRotY = rotY + time * 0.25;
@@ -141,12 +150,14 @@ export default function Hero() {
 
       // 1. Ambient Particle Cloud
       particles.forEach((p) => {
-        const cos = Math.cos(p.speed);
-        const sin = Math.sin(p.speed);
-        const px = p.x * cos - p.z * sin;
-        const pz = p.x * sin + p.z * cos;
-        p.x = px;
-        p.z = pz;
+        if (animateStep) {
+          const cos = Math.cos(p.speed);
+          const sin = Math.sin(p.speed);
+          const px = p.x * cos - p.z * sin;
+          const pz = p.x * sin + p.z * cos;
+          p.x = px;
+          p.z = pz;
+        }
 
         const proj = project(p.x, p.y, p.z);
         if (proj.scale > 0) {
@@ -310,9 +321,51 @@ export default function Hero() {
       if (!isMobile) {
         ctx.shadowBlur = 0;
       }
+    };
 
+    const render = () => {
+      if (!isVisible) return;
+      drawScene(true);
       animationFrameId = requestAnimationFrame(render);
     };
+
+    const handleResize = () => {
+      applyCanvasSize();
+      if (reducedMotion || !isVisible) {
+        drawScene(false);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    if (reducedMotion) {
+      drawScene(false);
+      return () => {
+        window.removeEventListener("resize", handleResize);
+      };
+    }
+
+    // Observe a non-sticky 100dvh sentinel so canvas pauses as soon as user scrolls past 100vh
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const wasVisible = isVisible;
+        isVisible = entry.isIntersecting;
+        if (!isVisible) {
+          cancelAnimationFrame(animationFrameId);
+        } else if (!wasVisible) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = requestAnimationFrame(render);
+        }
+      },
+      { threshold: 0 }
+    );
+
+    if (sentinelRef.current) {
+      observer.observe(sentinelRef.current);
+    }
+
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, { passive: true });
 
     render();
 
@@ -323,40 +376,49 @@ export default function Hero() {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("touchmove", handleTouchMove);
     };
-  }, []);
+  }, [reducedMotion]);
 
   const { scrollY } = useScroll();
   const scrollPromptOpacity = useTransform(scrollY, [0, 60], [0.6, 0]);
+  const skipDelay = reducedMotion || preloaderSeen;
 
   return (
-    <section
-      ref={sectionRef}
-      className="sticky top-0 z-0 min-h-[100dvh] h-[100dvh] w-full max-w-full overflow-hidden bg-black"
-    >
-      {/* Background Centered 3D Orbit Visual */}
-      <div className="fixed inset-0 z-0 h-full w-full pointer-events-none">
-        <canvas
-          ref={canvasRef}
-          className="absolute inset-0 h-full w-full object-cover pointer-events-none"
-        />
+    <>
+      {/* Non-sticky 100dvh sentinel anchored to hero position to pause canvas after 100vh */}
+      <div
+        ref={sentinelRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 h-[100dvh] w-full -z-10"
+      />
+      <section className="sticky top-0 z-0 min-h-[100dvh] h-[100dvh] w-full max-w-full overflow-hidden bg-black">
+        {/* Background Centered 3D Orbit Visual */}
+        <div className="fixed inset-0 z-0 h-full w-full pointer-events-none">
+          <canvas
+            ref={canvasRef}
+            className="absolute inset-0 h-full w-full object-cover pointer-events-none"
+          />
 
-        {/* Subtle radial vignette overlay ensuring high contrast for centered text */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black pointer-events-none" />
-      </div>
+          {/* Subtle radial vignette overlay ensuring high contrast for centered text */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black pointer-events-none" />
+        </div>
 
-      {/* Foreground Centered Typography Container */}
-      <div className="relative z-10 flex min-h-[100dvh] h-[100dvh] flex-col items-center justify-center overflow-hidden px-4 sm:px-6 md:px-10 text-center pt-16 sm:pt-14 pb-8">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 2.3, ease: "easeOut" }}
-          className="relative z-10 max-w-6xl w-full flex flex-col items-center text-center will-change-transform"
-        >
+        {/* Foreground Centered Typography Container */}
+        <div className="relative z-10 flex min-h-[100dvh] h-[100dvh] flex-col items-center justify-center overflow-hidden px-4 sm:px-6 md:px-10 text-center pt-16 sm:pt-14 pb-8">
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: reducedMotion ? 0 : 0.6,
+              delay: skipDelay ? 0 : 1.15,
+              ease: "easeOut",
+            }}
+            className="relative z-10 max-w-6xl w-full flex flex-col items-center text-center will-change-transform"
+          >
           {/* Subtle radial dark vignette behind text container for maximum readability over particles */}
           <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] max-w-full h-[360px] bg-black/75 blur-[70px] rounded-full -z-10" />
 
           {/* Main H1 Heading — Focal Anchor without eyebrow clutter */}
-          <h1 className="select-none text-white font-bold font-sans tracking-tight leading-[1.15] sm:leading-tight text-[28px] xs:text-3xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-[64px] mb-4 sm:mb-6 break-words">
+          <h1 className="select-none text-white font-bold font-sans tracking-tight leading-[1.15] sm:leading-tight text-[28px] min-[380px]:text-3xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-[64px] mb-4 sm:mb-6 break-words">
             Turnkey <span className="text-lime-400">AI &amp; Robotics Labs</span> for K-12 Schools.
           </h1>
 
@@ -390,20 +452,24 @@ export default function Hero() {
           className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 pointer-events-none"
         >
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={reducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 3.0, duration: 1 }}
+            transition={{
+              delay: reducedMotion ? 0 : preloaderSeen ? 0.3 : 1.7,
+              duration: reducedMotion ? 0 : 0.7,
+            }}
             className="flex flex-col items-center gap-2"
           >
             <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/60">
               SCROLL TO EXPLORE
             </span>
             <div className="w-4 h-7 rounded-full border border-white/25 flex items-start justify-center p-1">
-              <span className="size-1 rounded-full bg-lime-400 animate-bounce" />
+              <span className="size-1 rounded-full bg-lime-400 motion-safe:animate-bounce" />
             </div>
           </motion.div>
         </motion.div>
       </div>
     </section>
+    </>
   );
 }

@@ -1,10 +1,23 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 const WORDS = ["IMAGINE.", "BUILD.", "INNOVATE."];
+export const PRELOADER_SESSION_KEY = "intellion_preloader_seen";
+
+const emptySubscribe = () => () => {};
+
+function getSkipPreloaderSnapshot(): boolean {
+  try {
+    const seen = window.sessionStorage.getItem(PRELOADER_SESSION_KEY) === "1";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    return seen || reduced;
+  } catch {
+    return false;
+  }
+}
 
 export default function Preloader() {
   const [wordIndex, setWordIndex] = useState(0);
@@ -12,40 +25,50 @@ export default function Preloader() {
   const [isCurtainOpen, setIsCurtainOpen] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
 
+  const shouldSkip = useSyncExternalStore(
+    emptySubscribe,
+    getSkipPreloaderSnapshot,
+    () => false,
+  );
+
   useEffect(() => {
+    if (shouldSkip) {
+      document.body.style.overflow = "";
+      return;
+    }
+
     // Lock scrolling while preloader runs
     document.body.style.overflow = "hidden";
 
-    // Sequentially flash 3 bold words:
-    // 1. "IMAGINE." from 0 to 650ms
-    // 2. "BUILD." from 650ms to 1300ms
+    // Sequentially flash 3 bold words with snappy pacing (~1.2s before curtain split):
     const t1 = setTimeout(() => {
       setWordIndex(1);
-    }, 650);
+    }, 350);
 
-    // 3. "INNOVATE." from 1300ms to 1950ms
     const t2 = setTimeout(() => {
       setWordIndex(2);
-    }, 1300);
+    }, 700);
 
-    // Fade out 3rd word (~1950ms to 2200ms)
     const t3 = setTimeout(() => {
       setShowWords(false);
-    }, 1950);
+    }, 1050);
 
-    // Split curtain panels to reveal website underneath (~2.2 seconds total)
+    // Split curtain panels to reveal website underneath (~1.2 seconds total)
     const t4 = setTimeout(() => {
       setIsCurtainOpen(true);
       document.body.style.overflow = "";
-      if (typeof window !== "undefined") {
-        window.dispatchEvent(new CustomEvent("preloader-curtain-open"));
+      try {
+        window.sessionStorage.setItem(PRELOADER_SESSION_KEY, "1");
+      } catch {
+        // Ignore storage errors in restricted browsing modes
       }
-    }, 2200);
+      window.dispatchEvent(new CustomEvent("preloader-curtain-open"));
+    }, 1200);
 
-    // Remove preloader from DOM after transition completes (~3.3 seconds total)
+    // Remove preloader from DOM after curtain transition completes (~1.95 seconds total)
     const t5 = setTimeout(() => {
       setIsFinished(true);
-    }, 3300);
+    }, 1950);
 
     return () => {
       clearTimeout(t1);
@@ -55,9 +78,9 @@ export default function Preloader() {
       clearTimeout(t5);
       document.body.style.overflow = "";
     };
-  }, []);
+  }, [shouldSkip]);
 
-  if (isFinished) return null;
+  if (shouldSkip || isFinished) return null;
 
   return (
     <div
@@ -68,7 +91,7 @@ export default function Preloader() {
       <motion.div
         initial={{ x: "0%" }}
         animate={{ x: isCurtainOpen ? "-100%" : "0%" }}
-        transition={{ duration: 1.0, ease: [0.77, 0, 0.175, 1] }}
+        transition={{ duration: 0.7, ease: [0.77, 0, 0.175, 1] }}
         className="absolute inset-y-0 left-0 w-[calc(50%+1px)] bg-black z-[101] will-change-transform"
       />
 
@@ -76,7 +99,7 @@ export default function Preloader() {
       <motion.div
         initial={{ x: "0%" }}
         animate={{ x: isCurtainOpen ? "100%" : "0%" }}
-        transition={{ duration: 1.0, ease: [0.77, 0, 0.175, 1] }}
+        transition={{ duration: 0.7, ease: [0.77, 0, 0.175, 1] }}
         className="absolute inset-y-0 right-0 w-[calc(50%+1px)] bg-black z-[101] will-change-transform"
       />
 
@@ -87,7 +110,7 @@ export default function Preloader() {
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.85 }}
-            transition={{ duration: 0.35 }}
+            transition={{ duration: 0.25 }}
             className="h-20 sm:h-24 w-auto flex items-center justify-center p-2"
           >
             <Image
@@ -109,7 +132,7 @@ export default function Preloader() {
               initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               exit={{ opacity: 0, y: -16, filter: "blur(8px)" }}
-              transition={{ duration: 0.22, ease: "easeInOut" }}
+              transition={{ duration: 0.18, ease: "easeInOut" }}
               className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight text-white select-none text-center px-4"
             >
               {WORDS[wordIndex]}

@@ -19,82 +19,106 @@ const CATEGORIES = [
   "All",
   "Microcontrollers",
   "Sensors",
+  "Electronics",
   "AI & Vision",
   "Software",
 ] as const;
 
 type CategoryFilter = (typeof CATEGORIES)[number];
 
-const HARDWARE_ENHANCED = [
+interface HardwareEnhancedItem {
+  id: string;
+  name: string;
+  category: "Microcontrollers" | "Sensors" | "AI & Vision" | "Electronics";
+  spec: string;
+  filterCats: readonly CategoryFilter[];
+  displayCategory: string;
+  icon: typeof Cpu;
+  tag: string;
+}
+
+const HARDWARE_ENHANCED: HardwareEnhancedItem[] = [
   {
-    ...HARDWARE_LAB_ITEMS[0], // Arduino Uno
-    filterCat: "Microcontrollers",
+    ...HARDWARE_LAB_ITEMS[0], // Arduino Uno R3
+    filterCats: ["Microcontrollers"],
+    displayCategory: "Microcontrollers",
     icon: Cpu,
     tag: "ATmega328P",
   },
   {
-    ...HARDWARE_LAB_ITEMS[1], // ESP32
-    filterCat: "Microcontrollers",
+    ...HARDWARE_LAB_ITEMS[1], // ESP32 Dual-Core
+    filterCats: ["Microcontrollers"],
+    displayCategory: "Microcontrollers",
     icon: Radio,
     tag: "240MHz Dual-Core",
   },
   {
-    ...HARDWARE_LAB_ITEMS[2], // OpenCV
-    filterCat: "AI & Vision",
+    ...HARDWARE_LAB_ITEMS[2], // OpenCV 4.x
+    filterCats: ["AI & Vision", "Software"],
+    displayCategory: "AI & Vision · Software",
     icon: Eye,
     tag: "Vision AI",
   },
   {
-    ...HARDWARE_LAB_ITEMS[3], // MicroPython
-    filterCat: "Software",
+    ...HARDWARE_LAB_ITEMS[3], // MicroPython Runtime
+    filterCats: ["Software", "AI & Vision"],
+    displayCategory: "Software",
     icon: Code2,
     tag: "Embedded Python",
   },
   {
-    ...HARDWARE_LAB_ITEMS[4], // Ultrasonic
-    filterCat: "Sensors",
+    ...HARDWARE_LAB_ITEMS[4], // HC-SR04 Ultrasonic
+    filterCats: ["Sensors"],
+    displayCategory: "Sensors",
     icon: Activity,
     tag: "Sonar Range",
   },
   {
-    ...HARDWARE_LAB_ITEMS[5], // L298N
-    filterCat: "Microcontrollers",
+    ...HARDWARE_LAB_ITEMS[5], // L298N Dual H-Bridge
+    filterCats: ["Electronics"],
+    displayCategory: "Electronics",
     icon: CircuitBoard,
     tag: "H-Bridge Motor",
   },
   {
-    ...HARDWARE_LAB_ITEMS[6], // OV7670
-    filterCat: "AI & Vision",
+    ...HARDWARE_LAB_ITEMS[6], // OV7670 Camera Module
+    filterCats: ["AI & Vision", "Sensors"],
+    displayCategory: "AI & Vision · Sensors",
     icon: Eye,
     tag: "VGA Vision",
   },
   {
-    ...HARDWARE_LAB_ITEMS[7], // Servo SG90
-    filterCat: "Sensors",
+    ...HARDWARE_LAB_ITEMS[7], // SG90 Micro Servos
+    filterCats: ["Electronics"],
+    displayCategory: "Electronics",
     icon: Sliders,
     tag: "180° Positional",
   },
   {
-    ...HARDWARE_LAB_ITEMS[8], // Breadboard
-    filterCat: "Sensors",
+    ...HARDWARE_LAB_ITEMS[8], // Solderless Breadboards
+    filterCats: ["Electronics"],
+    displayCategory: "Electronics",
     icon: CircuitBoard,
     tag: "830 Tie-Points",
   },
   {
-    ...HARDWARE_LAB_ITEMS[9], // IR Tracker
-    filterCat: "Sensors",
+    ...HARDWARE_LAB_ITEMS[9], // TCRT5000 IR Trackers
+    filterCats: ["Sensors"],
+    displayCategory: "Sensors",
     icon: Activity,
     tag: "IR Reflective",
   },
   {
-    ...HARDWARE_LAB_ITEMS[10], // Arduino IDE
-    filterCat: "Software",
+    ...HARDWARE_LAB_ITEMS[10], // Arduino IDE 2.x
+    filterCats: ["Software"],
+    displayCategory: "Software",
     icon: Code2,
     tag: "C++ Compiler",
   },
   {
-    ...HARDWARE_LAB_ITEMS[11], // 16x2 LCD
-    filterCat: "Microcontrollers",
+    ...HARDWARE_LAB_ITEMS[11], // 16x2 I2C LCD Display
+    filterCats: ["Electronics"],
+    displayCategory: "Electronics",
     icon: Sliders,
     tag: "I2C Protocol",
   },
@@ -120,19 +144,7 @@ export default function HardwareExplorer() {
 
   const filteredItems = HARDWARE_ENHANCED.filter((item) => {
     if (activeCategory === "All") return true;
-    if (activeCategory === "Microcontrollers") {
-      return item.category === "Microcontrollers" || item.filterCat === "Microcontrollers";
-    }
-    if (activeCategory === "Sensors") {
-      return item.category === "Sensors" || item.filterCat === "Sensors";
-    }
-    if (activeCategory === "AI & Vision") {
-      return item.category === "AI & Vision" || item.filterCat === "AI & Vision";
-    }
-    if (activeCategory === "Software") {
-      return item.filterCat === "Software" || item.id === "micropython" || item.id === "arduino-ide" || item.id === "opencv";
-    }
-    return true;
+    return item.filterCats.includes(activeCategory);
   });
 
   return (
@@ -150,13 +162,18 @@ export default function HardwareExplorer() {
       </div>
 
       {/* 2. Filter Pills Navigation (Clean Executive Alignment) */}
-      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+      <div
+        role="group"
+        aria-label="Filter lab equipment by category"
+        className="flex flex-wrap items-center justify-center sm:justify-start gap-2"
+      >
         {CATEGORIES.map((cat) => {
           const isActive = activeCategory === cat;
           return (
             <button
               key={cat}
               type="button"
+              aria-pressed={isActive}
               onClick={() => setActiveCategory(cat)}
               className={`px-4 py-2 rounded-full text-xs font-mono transition-all cursor-pointer ${
                 isActive
@@ -192,21 +209,21 @@ export default function HardwareExplorer() {
                 </div>
 
                 {/* Title & 1-Line Technical Spec */}
-                <h3 className="text-base font-bold text-white mb-2 group-hover:text-lime-300 transition-colors">
+                <h2 className="text-base font-bold text-white mb-2 group-hover:text-lime-300 transition-colors">
                   {item.name}
-                </h3>
+                </h2>
                 <p className="text-xs text-zinc-400 leading-relaxed mb-4">
                   {item.spec}
                 </p>
               </div>
 
               {/* Card Footer: Verified Badge */}
-              <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-[11px] text-zinc-500">
-                <span className="flex items-center gap-1.5 text-zinc-400">
+              <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-[11px] text-zinc-400">
+                <span className="flex items-center gap-1.5 text-zinc-300">
                   <CheckCircle2 className="size-3.5 text-lime-400" />
                   <span>Lab Grade Verified</span>
                 </span>
-                <span className="font-mono text-[10px] text-zinc-600">{item.category}</span>
+                <span className="font-mono text-[10px] text-zinc-400">{item.displayCategory}</span>
               </div>
             </div>
           );
@@ -216,9 +233,9 @@ export default function HardwareExplorer() {
       {/* 4. Bottom CTA Banner */}
       <div className="rounded-3xl bg-zinc-900/90 border border-lime-400/30 shadow-[0_0_30px_rgba(163,230,53,0.08)] p-8 sm:p-12 text-center relative overflow-hidden">
         <div className="relative z-10 max-w-xl mx-auto flex flex-col items-center">
-          <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
+          <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">
             Request Complete Lab Bill of Materials (BOM)
-          </h3>
+          </h2>
           <p className="text-zinc-400 text-xs sm:text-sm mb-6 leading-relaxed">
             Get an exact hardware list, workbench layout specs, and safety guidelines for your campus.
           </p>

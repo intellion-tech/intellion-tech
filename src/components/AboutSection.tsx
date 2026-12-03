@@ -21,7 +21,13 @@ if (typeof window !== "undefined") {
  * Portrait card with 4:5 container, architectural monogram fallback for
  * missing local portrait files, and subtle hover framing.
  */
-function LeaderCard({ member }: { member: LeadershipMember }) {
+function LeaderCard({
+  member,
+  headingLevel: CardHeading = "h3",
+}: {
+  member: LeadershipMember;
+  headingLevel?: "h3" | "h4";
+}) {
   const [imageStatus, setImageStatus] = useState<"loading" | "loaded" | "error">("loading");
 
   const handleImageRef = useCallback((node: HTMLImageElement | null) => {
@@ -73,9 +79,9 @@ function LeaderCard({ member }: { member: LeadershipMember }) {
 
       {/* Minimalist Typography Layout */}
       <div className="pt-4 pb-1 px-1 flex flex-col">
-        <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-lime-300 transition-colors duration-300">
+        <CardHeading className="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-lime-300 transition-colors duration-300">
           {member.name}
-        </h3>
+        </CardHeading>
         <p className="font-mono text-xs text-lime-400 mt-0.5">
           {member.role}
         </p>
@@ -95,6 +101,8 @@ export default function AboutSection({ isStandalone = false }: AboutSectionProps
   const containerRef = useRef<HTMLElement | null>(null);
   const governanceRef = useRef<HTMLDivElement | null>(null);
   const HeadingTag = isStandalone ? "h1" : "h2";
+  const SectionHeadingTag = isStandalone ? "h2" : "h3";
+  const SubHeadingTag = isStandalone ? "h3" : "h4";
 
   useGSAP(
     () => {
@@ -178,9 +186,9 @@ export default function AboutSection({ isStandalone = false }: AboutSectionProps
         {/* 2. Leadership (Primary Grid) */}
         <div className="py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div className="about-leader-rail lg:col-span-4">
-            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            <SectionHeadingTag className="text-xl sm:text-2xl font-bold tracking-tight text-white">
               Leadership
-            </h3>
+            </SectionHeadingTag>
             <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed mt-2 max-w-xs">
               The founders guiding school partnerships, technical engineering, and campus lab operations.
             </p>
@@ -188,7 +196,7 @@ export default function AboutSection({ isStandalone = false }: AboutSectionProps
 
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
             {LEADERSHIP_TEAM.map((member) => (
-              <LeaderCard key={member.id} member={member} />
+              <LeaderCard key={member.id} member={member} headingLevel={SubHeadingTag} />
             ))}
           </div>
         </div>
@@ -202,9 +210,9 @@ export default function AboutSection({ isStandalone = false }: AboutSectionProps
           className="pt-10 sm:pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
         >
           <div className="about-governance-reveal lg:col-span-4">
-            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            <SectionHeadingTag className="text-xl sm:text-2xl font-bold tracking-tight text-white">
               Advisory &amp; Legal
-            </h3>
+            </SectionHeadingTag>
             <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed mt-2 max-w-xs">
               Institutional counsel and legal governance supporting school partnerships.
             </p>
@@ -217,9 +225,9 @@ export default function AboutSection({ isStandalone = false }: AboutSectionProps
             ].map((group) => (
               <div key={group.title} className="about-governance-reveal flex flex-col">
                 <div className="pb-3 mb-4 border-b border-white/[0.08]">
-                  <h4 className="font-mono text-xs uppercase tracking-widest text-lime-400">
+                  <SubHeadingTag className="font-mono text-xs uppercase tracking-widest text-lime-400">
                     {group.title}
-                  </h4>
+                  </SubHeadingTag>
                 </div>
                 <ul className="divide-y divide-white/[0.06]">
                   {group.members.map((person) => (

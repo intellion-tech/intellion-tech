@@ -76,9 +76,9 @@ export default function ContactForm() {
           <Sparkles className="size-7" />
         </div>
         <div>
-          <h3 className="text-2xl font-bold text-white tracking-tight mb-2">
+          <h2 className="text-2xl font-bold text-white tracking-tight mb-2">
             Campus Demo Requested
-          </h3>
+          </h2>
           <p className="text-sm text-zinc-300 max-w-md leading-relaxed">
             Thank you for reaching out. Our Academic Partnerships Director will contact your office within 4 business hours to confirm kit logistics and demonstration dates.
           </p>
@@ -127,9 +127,9 @@ export default function ContactForm() {
       className="rounded-3xl bg-zinc-950/80 border border-white/[0.08] p-6 sm:p-8 space-y-4 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl"
     >
       <div>
-        <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-1">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-1">
           Request a Campus Demo
-        </h3>
+        </h2>
         <p className="text-xs sm:text-sm text-zinc-400 mb-4">
           Free 40-minute live hardware demonstration for your school leadership.
         </p>
@@ -149,7 +149,7 @@ export default function ContactForm() {
           onChange={(e) =>
             setFormData({ ...formData, schoolName: e.target.value })
           }
-          className="w-full bg-zinc-900/90 border border-white/15 px-4 py-3.5 rounded-xl text-white placeholder:text-zinc-500 focus:border-lime-400 focus:ring-1 focus:ring-lime-400/50 focus:outline-none transition-all text-base sm:text-sm"
+          className="w-full bg-zinc-900/90 border border-white/15 px-4 py-3.5 rounded-xl text-white placeholder:text-zinc-400 focus:border-lime-400 focus:ring-1 focus:ring-lime-400/50 focus:outline-none transition-all text-base sm:text-sm"
         />
       </div>
 
@@ -167,7 +167,7 @@ export default function ContactForm() {
           onChange={(e) =>
             setFormData({ ...formData, contactPerson: e.target.value })
           }
-          className="w-full bg-zinc-900/90 border border-white/15 px-4 py-3.5 rounded-xl text-white placeholder:text-zinc-500 focus:border-lime-400 focus:ring-1 focus:ring-lime-400/50 focus:outline-none transition-all text-base sm:text-sm"
+          className="w-full bg-zinc-900/90 border border-white/15 px-4 py-3.5 rounded-xl text-white placeholder:text-zinc-400 focus:border-lime-400 focus:ring-1 focus:ring-lime-400/50 focus:outline-none transition-all text-base sm:text-sm"
         />
       </div>
 
@@ -183,7 +183,7 @@ export default function ContactForm() {
           placeholder="Official Email Address (e.g. principal@school.edu)"
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-          className="w-full bg-zinc-900/90 border border-white/15 px-4 py-3.5 rounded-xl text-white placeholder:text-zinc-500 focus:border-lime-400 focus:ring-1 focus:ring-lime-400/50 focus:outline-none transition-all text-base sm:text-sm"
+          className="w-full bg-zinc-900/90 border border-white/15 px-4 py-3.5 rounded-xl text-white placeholder:text-zinc-400 focus:border-lime-400 focus:ring-1 focus:ring-lime-400/50 focus:outline-none transition-all text-base sm:text-sm"
         />
       </div>
 
@@ -201,7 +201,7 @@ export default function ContactForm() {
           onChange={(e) =>
             setFormData({ ...formData, cityStrength: e.target.value })
           }
-          className="w-full bg-zinc-900/90 border border-white/15 px-4 py-3.5 rounded-xl text-white placeholder:text-zinc-500 focus:border-lime-400 focus:ring-1 focus:ring-lime-400/50 focus:outline-none transition-all text-base sm:text-sm"
+          className="w-full bg-zinc-900/90 border border-white/15 px-4 py-3.5 rounded-xl text-white placeholder:text-zinc-400 focus:border-lime-400 focus:ring-1 focus:ring-lime-400/50 focus:outline-none transition-all text-base sm:text-sm"
         />
       </div>
 
@@ -217,30 +217,39 @@ export default function ContactForm() {
           placeholder="Phone / WhatsApp Number"
           value={formData.phone}
           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-          className="w-full bg-zinc-900/90 border border-white/15 px-4 py-3.5 rounded-xl text-white placeholder:text-zinc-500 focus:border-lime-400 focus:ring-1 focus:ring-lime-400/50 focus:outline-none transition-all text-base sm:text-sm"
+          className="w-full bg-zinc-900/90 border border-white/15 px-4 py-3.5 rounded-xl text-white placeholder:text-zinc-400 focus:border-lime-400 focus:ring-1 focus:ring-lime-400/50 focus:outline-none transition-all text-base sm:text-sm"
         />
       </div>
 
       {/* 6. Program Interest Selection */}
       <div className="pt-2">
-        <div className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">
+        <div
+          id="program-interests-label"
+          className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2"
+        >
           Select Program Interests:
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div
+          role="group"
+          aria-labelledby="program-interests-label"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-2"
+        >
           {PROGRAM_INTERESTS.map((prog) => {
             const isSelected = selectedPrograms.includes(prog);
             return (
               <button
                 type="button"
                 key={prog}
+                aria-pressed={isSelected}
                 onClick={() => toggleProgram(prog)}
-                className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs cursor-pointer select-none text-left transition-all min-h-[44px] ${
+                className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs cursor-pointer select-none text-left transition-all min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 ${
                   isSelected
                     ? "border-lime-400/80 bg-lime-400/10 text-white shadow-[0_0_15px_rgba(163,230,53,0.15)]"
                     : "border-white/10 bg-zinc-900/70 text-zinc-300 hover:border-white/25"
                 }`}
               >
                 <span
+                  aria-hidden="true"
                   className={`size-4 shrink-0 rounded-md border flex items-center justify-center transition-colors ${
                     isSelected
                       ? "border-lime-400 bg-lime-400 text-black"
@@ -249,7 +258,7 @@ export default function ContactForm() {
                 >
                   {isSelected && <Check className="size-3 stroke-[3]" />}
                 </span>
-                <span className="truncate">{prog}</span>
+                <span className="leading-snug">{prog}</span>
               </button>
             );
           })}

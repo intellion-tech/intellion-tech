@@ -321,3 +321,11 @@ export const FEATURED_PARTNER: FeaturedPartner = {
   logo: "/images/partners/allied-schools.png",
 };
 
+// 9. Canonical Site URL for Metadata, Sitemap & Robots
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://intelliontech.com")
+).replace(/\/+$/, "");
+

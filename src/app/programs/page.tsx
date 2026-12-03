@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import ProgramsExplorer from "@/components/programs/ProgramsExplorer";
 import { ArrowUpRight } from "lucide-react";
@@ -29,7 +30,13 @@ export default function ProgramsPage() {
         </div>
 
         {/* Interactive Card/Tab Explorer */}
-        <ProgramsExplorer />
+        <Suspense
+          fallback={
+            <div className="w-full min-h-[420px] rounded-3xl bg-zinc-950/60 border border-white/[0.08]" />
+          }
+        >
+          <ProgramsExplorer />
+        </Suspense>
 
         {/* Bottom CTA Banner */}
         <div className="rounded-3xl bg-zinc-900/90 border border-lime-400/30 shadow-[0_0_30px_rgba(163,230,53,0.08)] p-8 sm:p-12 text-center relative overflow-hidden">
@@ -38,9 +45,9 @@ export default function ProgramsPage() {
           </div>
 
           <div className="relative z-10 max-w-xl mx-auto flex flex-col items-center">
-            <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
+            <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">
               Request Full Syllabus &amp; Lab Requirements
-            </h3>
+            </h2>
             <p className="text-zinc-400 text-xs sm:text-sm mb-6 leading-relaxed">
               We provide lesson guides, hardware lists, and timetabling recommendations for your campus.
             </p>

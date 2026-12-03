@@ -72,14 +72,14 @@ export default function Header() {
           "sticky top-0 z-50 w-full transition-all duration-300 ease-out",
           scrolled && !open
             ? "bg-black/90 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/50"
-            : "bg-black/70 md:bg-transparent border-b border-white/5 md:border-transparent backdrop-blur-md md:backdrop-blur-none",
+            : "bg-black/70 lg:bg-transparent border-b border-white/5 lg:border-transparent backdrop-blur-md lg:backdrop-blur-none",
         )}
       >
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
           <nav
             className={cn(
               "flex w-full items-center justify-between transition-all duration-300",
-              scrolled ? "h-14 sm:h-16 md:h-16" : "h-14 sm:h-16 md:h-20",
+              scrolled ? "h-14 sm:h-16 lg:h-16" : "h-14 sm:h-16 lg:h-20",
             )}
           >
             {/* Left Brand Identity */}
@@ -231,7 +231,7 @@ export default function Header() {
                     )}
                   >
                     <span>{route.label}</span>
-                    <span className="text-zinc-500 text-sm">→</span>
+                    <span className="text-zinc-400 text-sm">→</span>
                   </Link>
                 );
               })}
@@ -247,7 +247,7 @@ export default function Header() {
                 {CTA_ROUTE.label}
               </Link>
 
-              <div className="flex items-center justify-between text-xs text-white/50 pt-1 px-1 font-mono">
+              <div className="flex items-center justify-between text-xs text-zinc-400 pt-1 px-1 font-mono">
                 <span>K-12 AI &amp; ROBOTICS</span>
                 <span>© 2026 Intellion Tech</span>
               </div>
